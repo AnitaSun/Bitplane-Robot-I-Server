@@ -1,0 +1,53 @@
+/* Bitplane Robot I — 上に重なるUI（ジャケ・埋め込み動画の上に重なる操作）
+   要素はすべて #stage 直下に集約される（docs/DOM_STRUCTURE.md §4 のユーザー決定）。 */
+/* 一番上の空白ドラッグ帯（2026-12-13 お兄ちゃん指示: Electron 版同様に上端を
+   空ける）。透明で、ジャケ／動画の上端 40px にはコントロールを置かない。
+   Electron では app-region: drag が効き、C# 殻では shim の透明ストリップ
+   （同じ高さ・右 88px は最小化／閉じる）が上に重なってネイティブドラッグを
+   受ける。ブラウザ単体ではただの空白帯として振る舞い、壊れない */
+.Overlay__drag__band {
+  position: absolute; top: var(--space-none); left: var(--space-none); right: var(--space-none);
+  height: var(--drag-band-height); z-index: var(--z-dragband);
+  -webkit-app-region: drag;
+}
+/* Bandcamp 埋め込み表示中はドラッグ帯を中央だけに狭める（殻 shim の
+   #csharp-drag-strip と同じ寸法）。左タイトルリンクと右 download / share の
+   上に透明帯が残ると、ドラッグでは掴まらなくてもクリックを食って押せない。
+   左右は最低 120px / 140px 空け、小さい窓でも中央にドラッグ面を残す */
+body.bc-embed-active .Overlay__drag__band {
+  left: max(120px, 32%); right: max(140px, 32%);
+}
+/* 埋め込み系の操作アイコン列（下部中央、2026-12-13 お兄ちゃん指示）。
+   左から ハンバーガー（パネル開閉）/ eject（埋め込み解除）/
+   ジャケ表示・動画表示（YouTube のみ）。パネル開閉は開く／閉じるの2ボタンが
+   同じ席を交代するので、見た目は常に最大3つ並ぶ。
+   z-index はホバーパネル（--z-panel）より上にする。パネルは埋め込み表示中も
+   開く設計で、同じ値だと DOM 順でパネルが勝ち、ボタンがクリックできなくなるため。
+   設定（--z-settings）とは同値だが DOM 順で設定が後ろなので、設定が上に来る */
+.Overlay__embed__tools {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: var(--toolbtn-bottom); z-index: var(--z-settings);
+  display: flex; flex-direction: row; align-items: center; gap: var(--toolbtn-gap);
+}
+.Overlay__tool__button {
+  width: var(--toolbtn-size); height: var(--toolbtn-size); border-radius: var(--radius-circle); border: 0;
+  background: var(--color-close-bg); color: var(--color-on-accent); font-size: var(--font-size-4); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.Overlay__tool__button:hover { background: var(--color-accent); }
+.Overlay__hover__zone { position: absolute; left: var(--space-none); right: var(--space-none); bottom: var(--space-none); height: var(--hover-zone-height); z-index: var(--z-hoverzone); }
+/* ネット取得ジャケの候補切替（ジャケ左右）と保存（ジャケ右下）。パネル・設定より手前に出す */
+.Overlay__artnav__button {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: var(--z-overlay);
+  width: var(--artnav-size); height: var(--artnav-size); border-radius: var(--radius-circle); border: 0;
+  background: var(--color-close-bg); color: var(--color-on-accent); font-size: var(--font-size-6); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.Overlay__artnav__button.prev { left: var(--space-2xl); }
+.Overlay__artnav__button.next { right: var(--space-2xl); }
+.Overlay__artsave__button {
+  position: absolute; right: var(--space-2xl); bottom: var(--space-2xl); z-index: var(--z-overlay);
+  background: var(--color-accent); color: var(--color-on-accent); border: 0; border-radius: var(--radius-button);
+  padding: var(--space-l) var(--space-2xl); font-size: var(--font-size-3); font-weight: 700; cursor: pointer;
+}
+.Overlay__artsave__button:disabled { opacity: var(--opacity-disabled); cursor: default; }

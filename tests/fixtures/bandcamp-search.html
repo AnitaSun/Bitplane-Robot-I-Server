@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- bandcamp.com/search の結果リスト構造を模したフィクスチャ。
+     1件目は 2026-12-04 に実ページで実測した構造（見出しリンクの中に種別表示
+     ALBUM が別ブロックで入り、URL には ?from=search&search_item_id=… の
+     トラッキングクエリが付く）。2件目以降は従来型の構造で、パーサがどちらの
+     形にも耐えることを検証する。パーサはクラス名ではなく「アルバム／曲ページ
+     へのリンク＋近傍の画像・by 表記」を手がかりにする。 -->
+<html><body>
+<ul class="search-results">
+<li class="searchresult data-searchresult-1">
+  <div class="result-info">
+    <div class="art"><a href="https://bitplane.bandcamp.com/album/alice-through-the-looking-glass-and-what-she-found-there-a-tribute-to-queen-ii?from=search&amp;search_item_id=2736428761&amp;search_item_type=a"><img src="https://f4.bcbits.com/img/a1152851468_3.jpg" alt=""></a></div>
+    <div class="heading"><a href="https://bitplane.bandcamp.com/album/alice-through-the-looking-glass-and-what-she-found-there-a-tribute-to-queen-ii?from=search&amp;search_item_id=2736428761&amp;search_item_type=a"><div class="itemtype">ALBUM</div><div class="title">Alice, Through The Looking-Glass (And What She Found There) - A Tribute To Queen II</div></a></div>
+    <div class="subhead">by <a href="https://bitplane.bandcamp.com">Bitplane</a></div>
+    <div class="genre">electronic</div>
+  </div>
+</li>
+<li class="searchresult data-searchresult-2">
+  <div class="result-info">
+    <div class="art"><a href="https://bitplane.bandcamp.com/track/caterpillar-song"><img src="https://f4.bcbits.com/img/a2222222222_3.jpg" alt=""></a></div>
+    <div class="itemtype">TRACK</div>
+    <div class="heading"><a href="https://bitplane.bandcamp.com/track/caterpillar-song">Caterpillar Song</a></div>
+    <div class="subhead">by <a href="https://bitplane.bandcamp.com">Bitplane</a></div>
+  </div>
+</li>
+<li class="searchresult data-searchresult-3">
+  <div class="result-info">
+    <div class="art"><a href="https://bitplane.bandcamp.com"><img src="https://f4.bcbits.com/img/0000000001_3.jpg" alt=""></a></div>
+    <div class="itemtype">ARTIST</div>
+    <div class="heading"><a href="https://bitplane.bandcamp.com">Bitplane</a></div>
+    <div class="subhead">Tokyo, Japan</div>
+  </div>
+</li>
+<li class="searchresult data-searchresult-4">
+  <div class="result-info">
+    <div class="art"><a href="https://enigma.bandcamp.com/album/mcmxc-a-d"><img src="https://f4.bcbits.com/img/a3333333333_3.jpg" alt=""></a></div>
+    <div class="itemtype">ALBUM</div>
+    <div class="heading"><a href="https://enigma.bandcamp.com/album/mcmxc-a-d">MCMXC a.D.</a></div>
+    <div class="subhead">by <a href="https://enigma.bandcamp.com">Enigma</a></div>
+  </div>
+</li>
+</ul>
+</body></html>

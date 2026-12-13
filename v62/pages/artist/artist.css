@@ -1,0 +1,41 @@
+/* Bitplane Robot I — 作者情報パネル固有の見た目 */
+.ArtistPanel__section { padding-top: var(--space-4xl); }
+.ArtistPanel__sectionHead { font-size: var(--font-size-3); font-weight: 700; display: flex; align-items: center; gap: var(--space-l); padding-bottom: var(--space-l); }
+.ArtistPanel__badge {
+  background: var(--color-accent); color: var(--color-on-accent);
+  font-size: var(--font-size-1); font-weight: 700; letter-spacing: var(--letter-spacing-head);
+  border-radius: var(--radius-pill); padding: var(--space-xs) var(--space-l);
+}
+.ArtistPanel__newsRow { display: flex; align-items: center; gap: var(--space-l); padding: var(--space-m) var(--space-none); font-size: var(--font-size-3); }
+.ArtistPanel__newsKind {
+  flex: none; font-size: var(--font-size-1); color: var(--color-text-sub);
+  border: var(--border-width) solid var(--color-input-border); border-radius: var(--radius-pill);
+  padding: var(--space-xs) var(--space-l);
+}
+.ArtistPanel__newsDate { flex: none; color: var(--color-text-faint); font-size: var(--font-size-2); }
+.ArtistPanel__newsTitle { flex: 1; min-width: 0; }
+.ArtistPanel__newsTitle a { color: var(--color-text); text-decoration: none; }
+.ArtistPanel__thumb { float: right; width: 96px; height: auto; border-radius: var(--radius-input); margin: var(--space-none) var(--space-none) var(--space-l) var(--space-2xl); }
+.ArtistPanel__extract { font-size: var(--font-size-2); color: var(--color-text-sub); line-height: var(--line-height-loose); white-space: pre-wrap; }
+.ArtistPanel__link {
+  display: block; padding: var(--space-l) var(--space-none); font-size: var(--font-size-3);
+  color: var(--color-text); text-decoration: none;
+  border-bottom: var(--border-width) solid var(--color-panel-border);
+}
+.ArtistPanel__link:hover { background: var(--color-row-hover); }
+/* リンクのアイコングリッド（4列）。並び順はティア制（artist.js の buildPanelLinks） */
+.ArtistPanel__linkGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-l); }
+.ArtistPanel__linkCell {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-s);
+  padding: var(--space-2xl) var(--space-xs);
+  color: var(--color-text); text-decoration: none;
+  border: var(--border-width) solid var(--color-panel-border); border-radius: var(--radius-icon);
+}
+.ArtistPanel__linkCell:hover { background: var(--color-row-hover); }
+/* 必須枠の検索リンク（公式リンクが取れなかったサービスの補完）は破線＋淡色で区別する */
+.ArtistPanel__linkCell--search { border-style: dashed; color: var(--color-text-dim); }
+.ArtistPanel__linkIcon { font-size: var(--font-size-6); line-height: 1; display: flex; }
+.ArtistPanel__linkIcon svg { width: 1em; height: 1em; display: block; }
+.ArtistPanel__linkLabel { font-size: var(--font-size-1); color: var(--color-text-sub); text-align: center; line-height: var(--line-height-status); }
+.ArtistPanel__newsMore { font-size: var(--font-size-2); color: var(--color-text-sub); padding-top: var(--space-m); }
+.ArtistPanel__newsMore a { color: var(--color-text-sub); }

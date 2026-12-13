@@ -1,0 +1,59 @@
+# Secrets / keys / local config (never commit)
+*.p8
+*.pem
+*.key
+*.p12
+*.pfx
+AuthKey_*
+.env
+.env.*
+!.env.example
+*credentials*
+*secret*
+player-relay-config.json
+relay/*config*.json
+
+# Old deployed versions stay on the server, not in git (keep current v62)
+v38/
+v39/
+v40/
+v41/
+v42/
+v43/
+v44/
+v45/
+v46/
+v47/
+v48/
+v49/
+v50/
+v51/
+v52/
+v53/
+v54/
+v55/
+v56/
+v57/
+v58/
+v59/
+v60/
+v61/
+
+# Internal work logs
+UPDATES.md
+REFACTOR.md
+tests/TEST_PLAN.md
+
+# Dependencies / caches / build artifacts
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.log
+*.tmp
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
+
+# Generated test fixture (regenerate with tests/fixtures/gen-tags.js)
+tests/fixtures/tags/big.png

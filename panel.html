@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!-- このページは tools/gen-root.js が v62/panel.html から生成する。手で編集しない。
+     入口 URL は /player/ で固定し、資産は <base> 経由で版フォルダに閉じ込める。 -->
+<base href="./v62/">
+<script>var CURRENT = "v62";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-version" content="v62">
+<title data-i18n="common.panelTitle">Bitplane Robot I — パネル</title>
+<script>
+// Electron 版（子ウィンドウ）では上部 40px がドラッグ帯になるため、
+// その分だけ本文を下げる CSS を html.is-electron でスコープする（index.html と同じ判定）。
+(function () {
+  try {
+    if (/Electron\//.test(navigator.userAgent || "")) document.documentElement.classList.add("is-electron");
+  } catch (e) {}
+})();
+</script>
+<script>
+// 起動ウォッチドッグ（index.html と同じ。版混在で初期化が死んだら画面で知らせる）
+window.__bootTimer = setTimeout(function () {
+  if (window.__appReady) return;
+  var b = document.getElementById("bootError");
+  if (b) b.hidden = false;
+}, 9000);
+window.__bootRepair = function () {
+  var jobs = [];
+  try {
+    if ("serviceWorker" in navigator) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+    if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+  } catch (e) {}
+  Promise.all(jobs).catch(function () {}).then(function () {
+    location.replace(location.pathname + location.search + (location.search ? "&" : "?") + "upd=" + Date.now());
+  });
+};
+</script>
+<meta name="theme-color" content="#111111">
+<!-- 子ウィンドウのページもアプリの一部として扱わせるため manifest をリンクする
+     （index.html と同じ。manifest の scope は ../ = /player/ で、版フォルダと
+     panel.html の両方を含む。scope 外判定になると Chrome がタイトルバーの下に
+     origin バーを出す） -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="common/common.css">
+<link rel="stylesheet" href="common/sidepanel.css">
+<link rel="stylesheet" href="pages/buy/buy.css">
+<link rel="stylesheet" href="pages/artist/artist.css">
+<link rel="stylesheet" href="pages/comments/comments.css">
+<link rel="stylesheet" href="pages/media/media.css">
+<link rel="stylesheet" href="pages/discography/discography.css">
+<style>
+  /* パネル単独表示ページ専用の土台。common.css の body はプレイヤー本体用
+     （flex で中央寄せ・高さ 100%）なので、ここでは通常の縦スクロールに直す。
+     ドラッグ帯（上部 40px）の下から本文を始める（常時。2026-12-13）。 */
+  body { display: block; overflow-y: auto; padding-top: var(--drag-band-height); }
+</style>
+</head>
+<body>
+<!-- サイドパネルの単独表示ページ。殻版・ブラウザ版とも子ウィンドウがこのページを
+     開き、クエリ（panel / artist / album / track / hasTrack）で指定されたパネルを
+     まず表示する。ブラウザ版では以降 postMessage でパネル切替・文脈更新を受ける。
+     パネル本体は pages/<id>/ の HTML/js/css をペイン版とそのまま共用する。
+     panel-main.js がフラグメント配置と onShow 呼び出しを行う。 -->
+<div id="panelRoot"></div>
+<div id="bootError" class="Common__boot__error" hidden>
+  <span class="Common__boot__text" data-i18n="common.bootError">アプリの版が混在しているため、起動できませんでした</span>
+  <button class="Common__boot__button" onclick="window.__bootRepair()" data-i18n="common.bootRepair">更新して読み直す</button>
+</div>
+<script type="module" src="panel-main.js"></script>
+</body>
+</html>

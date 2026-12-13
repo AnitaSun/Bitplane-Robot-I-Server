@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- bandcamp.com/search の結果リストを日本語ロケールで表示した構造を模した
+     フィクスチャ。種別表示（itemtype）が「アルバム／トラック」と日本語に
+     なる形で、パーサが種別表示をタイトルと取り違えないことを検証する。
+     1件目は見出しリンク内に .title 要素がある実測型、2件目は .title 要素が
+     無く行判定フォールバックに頼る形。 -->
+<html><body>
+<ul class="search-results">
+<li class="searchresult data-searchresult-1">
+  <div class="result-info">
+    <div class="art"><a href="https://bitplane.bandcamp.com/album/butterfly-specimen?from=search&amp;search_item_id=1111111111&amp;search_item_type=a"><img src="https://f4.bcbits.com/img/a4444444444_3.jpg" alt=""></a></div>
+    <div class="heading"><a href="https://bitplane.bandcamp.com/album/butterfly-specimen?from=search&amp;search_item_id=1111111111&amp;search_item_type=a"><div class="itemtype">アルバム</div><div class="title">Butterfly Specimen</div></a></div>
+    <div class="subhead">by <a href="https://bitplane.bandcamp.com">Bitplane</a></div>
+    <div class="genre">electronic</div>
+  </div>
+</li>
+<li class="searchresult data-searchresult-2">
+  <div class="result-info">
+    <div class="art"><a href="https://bitplane.bandcamp.com/track/moondriver"><img src="https://f4.bcbits.com/img/a5555555555_3.jpg" alt=""></a></div>
+    <div class="heading"><a href="https://bitplane.bandcamp.com/track/moondriver"><div class="itemtype">トラック</div>MOONDIVER</a></div>
+    <div class="subhead">by <a href="https://bitplane.bandcamp.com">Bitplane</a></div>
+  </div>
+</li>
+<li class="searchresult data-searchresult-3">
+  <div class="result-info">
+    <div class="art"><a href="https://bitplane.bandcamp.com"><img src="https://f4.bcbits.com/img/0000000001_3.jpg" alt=""></a></div>
+    <div class="itemtype">アーティスト</div>
+    <div class="heading"><a href="https://bitplane.bandcamp.com">Bitplane</a></div>
+    <div class="subhead">東京, 日本</div>
+  </div>
+</li>
+</ul>
+</body></html>

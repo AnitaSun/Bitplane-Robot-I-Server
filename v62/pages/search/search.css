@@ -1,0 +1,17 @@
+/* Bitplane Robot I — 検索（#panel 内で #mainPane と表示を切り替えるペイン）
+   結果行の見た目は control.css の共通行スタイル（.Search__results__* セレクタ含む）を共有する。 */
+.Search__pane__box { padding: var(--space-xl) var(--space-2xl) var(--space-3xl); }
+.Search__bar__row { display: flex; align-items: center; gap: var(--space-l); }
+.Search__back__button { background: none; border: 0; color: var(--color-text); font-size: var(--font-size-4); font-weight: 700; cursor: pointer; padding: var(--space-none) var(--space-l) var(--space-none) var(--space-none); }
+.Search__source__select { background: var(--color-input-bg); color: var(--color-text); border: var(--border-width) solid var(--color-input-border); border-radius: var(--radius-input); padding: var(--space-l); font-size: var(--font-size-3); }
+.Search__input__field { flex: 1; background: var(--color-input-bg); border: var(--border-width) solid var(--color-input-border); border-radius: var(--radius-input); color: var(--color-text); padding: var(--space-l) var(--space-xl); font-size: var(--font-size-3); min-width: 0; }
+.Search__results__box { margin-top: var(--space-l); }
+.Search__results__hint { font-size: var(--font-size-2); color: var(--color-text-dim); line-height: var(--line-height-loose); padding: var(--space-l) var(--space-xs); }
+/* Bandcamp の検索候補・マウント一覧（行の基本形は control.css の共通行スタイル） */
+.Search__bc__label { font-size: var(--font-size-2); color: var(--color-text-dim); letter-spacing: var(--letter-spacing-head); margin: var(--space-2xl) var(--space-xs) var(--space-s); }
+.Search__bc__thumb { width: 44px; height: 44px; object-fit: cover; border-radius: var(--radius-icon); flex: none; background: var(--color-jacket-bg); }
+.Search__bc__del { flex: none; background: none; border: 0; color: var(--color-text-dim); font-size: var(--font-size-4); cursor: pointer; padding: var(--space-s) var(--space-m); }
+.Search__bc__del:hover { color: var(--color-text); }
+/* ローカル検索: コンピ等で割れたアルバムを明示アルバム名タグで束ねて開く導線 */
+.Search__results__albumBtn { flex: none; background: none; border: var(--border-width) solid var(--color-input-border); border-radius: var(--radius-button); color: var(--color-text-dim); font-size: var(--font-size-2); cursor: pointer; padding: var(--space-xs) var(--space-m); white-space: nowrap; }
+.Search__results__albumBtn:hover { color: var(--color-text); background: var(--color-row-hover); }

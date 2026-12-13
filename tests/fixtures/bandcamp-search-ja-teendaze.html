@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- 2026-12-13 実機再現: 日本語ロケールで "teendaze" を検索すると全行が
+     「アルバム」とだけ表示された。見出しリンク内に種別表示「アルバム」と
+     .title が同居し、.subhead はリンクなしの「by …」表記、という形を模す。
+     3件目は .title が無く種別表示だけがリンク内にある形で、タイトルは
+     URL スラッグ、アーティストはサブドメインへフォールバックする。 -->
+<html><body>
+<ul class="search-results">
+<li class="searchresult data-searchresult-1">
+  <div class="result-info">
+    <div class="art"><a href="https://teendaze.bandcamp.com/album/morning-world?from=search&amp;search_item_id=111&amp;search_item_type=a"><img src="https://f4.bcbits.com/img/a1111111111_3.jpg" alt=""></a></div>
+    <div class="heading"><a href="https://teendaze.bandcamp.com/album/morning-world?from=search&amp;search_item_id=111&amp;search_item_type=a"><div class="itemtype">アルバム</div><div class="title">Morning World</div></a></div>
+    <div class="subhead">by Teen Daze</div>
+    <div class="genre">electronic</div>
+  </div>
+</li>
+<li class="searchresult data-searchresult-2">
+  <div class="result-info">
+    <div class="art"><a href="https://teendaze.bandcamp.com/album/glacier"><img src="https://f4.bcbits.com/img/a2222222222_3.jpg" alt=""></a></div>
+    <div class="heading"><a href="https://teendaze.bandcamp.com/album/glacier"><div class="itemtype">アルバム</div><div class="title">Glacier</div></a></div>
+    <div class="subhead">by <a href="https://teendaze.bandcamp.com">Teen Daze</a></div>
+  </div>
+</li>
+<li class="searchresult data-searchresult-3">
+  <div class="result-info">
+    <div class="art"><a href="https://teendaze.bandcamp.com/album/four-more-years"><img src="https://f4.bcbits.com/img/a3333333333_3.jpg" alt=""></a></div>
+    <div class="heading"><a href="https://teendaze.bandcamp.com/album/four-more-years"><div class="itemtype">アルバム</div></a></div>
+  </div>
+</li>
+</ul>
+</body></html>

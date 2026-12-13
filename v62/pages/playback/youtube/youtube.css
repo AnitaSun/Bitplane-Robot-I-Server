@@ -1,0 +1,14 @@
+/* Bitplane Robot I — YouTube再生ページ（ジャケ/動画レイヤ） */
+/* YouTube: 二層構造（2026-12-10 お兄ちゃん決定）。ベース（.Overlay__yt__box、
+   背景は黒＝--color-embed-bg）の上に iframe の箱（.Overlay__yt__video）を載せる。
+   動画表示中はステージ自体が 16:9（殻側でリサイズ。home.css の
+   body.yt-video-mode）になり、動画は全面に広がる。ジャケ表示中は正方形
+   ステージに戻り、ジャケは縦いっぱい・左右中央クロップ（cover）で出す
+   （2026-12-13 お兄ちゃん指示。余白・レターボックスは出さない）。
+   ジャケ表示中は動画を visibility:hidden にする（display:none と違い
+   音は鳴り続ける） */
+.Overlay__yt__box { position: absolute; inset: var(--space-none); z-index: var(--z-yt); background: var(--color-embed-bg); }
+.Overlay__yt__art { position: absolute; inset: var(--space-none); width: 100%; height: 100%; object-fit: cover; object-position: center center; display: none; }
+.Overlay__yt__video { position: absolute; left: var(--space-none); right: var(--space-none); top: 50%; transform: translateY(-50%); aspect-ratio: var(--aspect-video); }
+body.yt-video-mode .Overlay__yt__video { inset: var(--space-none); top: var(--space-none); transform: none; aspect-ratio: auto; }
+.Overlay__yt__video iframe { width: 100%; height: 100%; border: 0; display: block; }

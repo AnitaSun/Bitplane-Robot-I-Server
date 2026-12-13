@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="ui.aboutTitle">Bitplane Robot I — PC専用です</title>
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #111111; color: #f2f2f2;
+    font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: 32px 20px;
+  }
+  main { max-width: 420px; width: 100%; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 12px; letter-spacing: .02em; }
+  p { font-size: 14px; line-height: 1.8; color: #cfcfcf; margin: 0 0 16px; }
+  p strong { color: #f2f2f2; }
+  img.shot {
+    width: 100%; height: auto; display: block; margin: 20px 0;
+    border: 1px solid #333; border-radius: 4px;
+  }
+  .url {
+    display: inline-block; font-size: 15px; font-weight: 600; color: #f2f2f2;
+    background: #1d1d1f; border: 1px solid #333; border-radius: 6px;
+    padding: 8px 14px; margin-bottom: 20px; word-break: break-all;
+  }
+  .force { font-size: 12px; }
+  .force a { color: #8a8a8e; }
+</style>
+</head>
+<body>
+<main>
+  <h1 data-i18n="common.appName">Bitplane Robot I</h1>
+  <p><strong data-i18n="ui.aboutLead">Bitplane Robot I は PC 専用の音楽プレイヤーです。</strong><br>
+  <span data-i18n="ui.aboutNoPhone">スマートフォンではご利用いただけません。</span></p>
+  <img class="shot" src="screenshot.png" alt="Bitplane Robot I の画面（起動直後）" data-i18n-alt="ui.aboutScreenshotAlt">
+  <p data-i18n="ui.aboutOpenOnPc">PC のブラウザでこちらを開いてください。</p>
+  <div class="url">bitplane.info/player/</div>
+  <p class="force"><a href="./?pc=1" data-i18n="ui.aboutForcePc">この端末で PC 版を表示する</a></p>
+</main>
+<script type="module">
+// 案内ページ単体でも表示言語に追随する（モジュールが死んでも ja 初期テキストで読める）
+import { applyI18n } from "./common/i18n.js";
+applyI18n(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* Bitplane Robot I — 設定（#stage 直下の独立画面。隠しデバッグ画面は設定傘下） */
+.Settings__panel__box {
+  position: absolute; inset: var(--space-none); z-index: var(--z-settings);
+  padding: var(--space-5xl) var(--space-6xl) var(--space-5xl);
+  background: var(--color-settings-bg); overflow-y: auto;
+}
+.Settings__back__button { background: none; border: 0; color: var(--color-on-accent); font-size: var(--font-size-4); font-weight: 700; cursor: pointer; padding: var(--space-s) var(--space-none) var(--space-2xl); }
+.Settings__row__item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl); padding: var(--space-l) var(--space-none); font-size: var(--font-size-4); }
+.Settings__head__label { margin: var(--space-4xl) var(--space-none) var(--space-s); font-size: var(--font-size-2); letter-spacing: var(--letter-spacing-head); color: var(--color-text-dim); text-transform: uppercase; }
+.Settings__folder__button { padding: var(--space-l) var(--space-2xl); font-size: var(--font-size-3); }
+/* 言語切替 Select（検索ソース Select と同じ見た目に揃える） */
+.Settings__locale__select { background: var(--color-input-bg); color: var(--color-text); border: var(--border-width) solid var(--color-input-border); border-radius: var(--radius-input); padding: var(--space-l); font-size: var(--font-size-3); }
+.Settings__folder__name { font-size: var(--font-size-3); color: var(--color-text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.Settings__library__status { font-size: var(--font-size-2); color: var(--color-text-dim); padding-top: var(--space-m); line-height: var(--line-height-status); }
+.Settings__library__sync { font-size: var(--font-size-2); color: var(--color-text-sub); padding-top: var(--space-m); line-height: var(--line-height-status); }
+.Settings__guidance__text { font-size: var(--font-size-2); color: var(--color-text-dim); padding-top: var(--space-l); line-height: var(--line-height-loose); }
+.Settings__update__dot { display: inline-block; width: var(--space-xl); height: var(--space-xl); border-radius: var(--radius-circle); background: var(--color-accent); margin-left: var(--space-l); vertical-align: middle; }
+.Settings__update__note { font-size: var(--font-size-2); color: var(--color-debug-error); padding-top: var(--space-m); line-height: var(--line-height-status); }
+.Settings__toggle__switch { position: relative; width: var(--switch-width); height: var(--switch-height); flex: none; }
+.Settings__toggle__input { opacity: 0; width: 0; height: 0; }
+.Settings__toggle__slider { position: absolute; inset: var(--space-none); border-radius: var(--radius-pill); background: var(--color-switch-off); transition: var(--switch-transition); cursor: pointer; }
+.Settings__toggle__slider:before { content: ""; position: absolute; width: var(--switch-knob); height: var(--switch-knob); border-radius: var(--radius-circle); background: var(--color-switch-knob); top: var(--switch-knob-offset); left: var(--switch-knob-offset); transition: var(--switch-transition); }
+.Settings__toggle__input:checked + .Settings__toggle__slider { background: var(--color-accent); }
+.Settings__toggle__input:checked + .Settings__toggle__slider:before { transform: translateX(var(--switch-travel)); }
+
+/* ---------- 設定傘下: 隠しデバッグ画面（↑↑↓↓ で開閉、ジャケ全体を覆う） ---------- */
+.Settings__debug__box {
+  position: absolute; inset: var(--space-none); z-index: var(--z-debug);
+  background: var(--color-settings-bg);
+  display: flex; flex-direction: column;
+  padding: var(--space-4xl) var(--space-5xl) var(--space-4xl);
+}
+.Settings__debug__head { display: flex; align-items: center; gap: var(--space-l); padding-bottom: var(--space-xl); }
+.Settings__debug__title { font-size: var(--font-size-4); font-weight: 700; flex: 1; }
+.Settings__debug__button {
+  background: var(--color-btn-ghost-bg); color: var(--color-text); border: 0; border-radius: var(--radius-button);
+  padding: var(--space-l) var(--space-2xl); font-size: var(--font-size-3); cursor: pointer;
+}
+.Settings__debug__summary {
+  font-size: var(--font-size-2); color: var(--color-text-sub);
+  line-height: var(--line-height-status); white-space: pre-wrap; word-break: break-all;
+  padding-bottom: var(--space-xl); border-bottom: var(--border-width) solid var(--color-panel-border);
+}
+.Settings__debug__log {
+  flex: 1; overflow-y: auto; padding-top: var(--space-l);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-1); line-height: var(--line-height-debug);
+}
+.Settings__debug__entry {
+  white-space: pre-wrap; word-break: break-all; color: var(--color-text-sub);
+  padding: var(--space-xs) var(--space-none); border-bottom: var(--border-width) solid var(--color-panel-border);
+}
+.Settings__debug__entry.info { color: var(--color-text); }
+.Settings__debug__entry.warn { color: var(--color-debug-warn); }
+.Settings__debug__entry.error { color: var(--color-debug-error); }
+.Settings__debug__time { color: var(--color-text-faint); }
+
+/* ---------- ドラッグ帯（上部40px）の下へ上部UIを下げる（常時） ---------- */
+.Settings__panel__box { padding-top: calc(var(--drag-band-height) + var(--space-l)); }
+.Settings__debug__box { padding-top: calc(var(--drag-band-height) + var(--space-l)); }
