@@ -1,0 +1,117 @@
+/* Bitplane Robot I — コントロールUI（シーク・選曲など物理プレイヤーのコントロール相当）
+   パネルはジャケット全体を半透明の黒で覆う。#mainPane と #searchPane と
+   サイドパネルのペインが #panel 内で表示を切り替える。 */
+.Control__panel__box {
+  position: absolute; inset: var(--space-none); z-index: var(--z-panel);
+  background: var(--color-overlay-bg);
+  overflow-y: auto;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--panel-transition) ease;
+}
+.Control__panel__box.open { opacity: 1; pointer-events: auto; }
+.Control__seek__row { display: flex; align-items: center; gap: var(--space-xl); padding: var(--space-2xl) var(--space-3xl) var(--space-xs); font-size: var(--font-size-2); color: var(--color-text-sub); }
+.Control__seek__bar { flex: 1; accent-color: var(--color-progress); height: var(--seek-height); }
+.Control__seek__time { font-size: var(--font-size-2); color: var(--color-text-sub); }
+.Control__controls__row { display: flex; align-items: center; gap: var(--space-m); padding: var(--space-l) var(--space-xl); }
+.Control__controls__button, .Control__controls__playButton, .Control__album__button {
+  background: none; border: 0; color: var(--color-text); font-size: var(--font-size-4); cursor: pointer;
+  padding: var(--space-m); border-radius: var(--radius-icon);
+}
+.Control__controls__button:hover, .Control__controls__playButton:hover, .Control__album__button:hover { background: var(--color-panel-border); }
+.Control__controls__playButton { font-size: var(--font-size-5); }
+.Control__album__button { font-size: var(--font-size-5); padding: var(--space-xs) var(--space-l); }
+
+/* Loop / Random Play トグル（2026-12-13 設定画面から移設・アイコン化）。
+   ⏮⏸⏭ の右に置く。ON はアクセント色、OFF は薄く表示する。
+   状態は従来どおり checkbox（#shuffleTgl / #loopTgl）が持ち、保存されない */
+.Control__controls__toggle {
+  background: none; border: 0; color: var(--color-text-faint); font-size: var(--font-size-4);
+  cursor: pointer; padding: var(--space-m); border-radius: var(--radius-icon);
+  display: inline-flex; align-items: center; opacity: var(--opacity-disabled);
+}
+.Control__controls__toggle:hover { background: var(--color-panel-border); }
+.Control__controls__toggle:has(.Control__controls__toggleInput:checked) {
+  color: var(--color-accent); opacity: 1;
+}
+.Control__controls__toggle:has(.Control__controls__toggleInput:focus-visible) {
+  outline: var(--border-width) solid var(--color-accent);
+}
+.Control__controls__toggleInput {
+  position: absolute; opacity: 0; width: 0; height: 0; margin: var(--space-none);
+}
+.Control__now__box { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: var(--space-none) var(--space-m); }
+.Control__now__title { font-size: var(--font-size-3); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.Control__now__artist { font-size: var(--font-size-2); color: var(--color-text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.Control__album__bar { display: flex; align-items: center; justify-content: center; gap: var(--space-l); padding: var(--space-xs) var(--space-xl) var(--space-l); border-bottom: var(--border-width) solid var(--color-panel-border); }
+.Control__album__name { font-size: var(--font-size-3); color: var(--color-text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.Control__album__order { text-align: center; font-size: var(--font-size-1); color: var(--color-text-faint); padding: var(--space-xs) var(--space-xl) var(--space-s); border-bottom: var(--border-width) solid var(--color-panel-border); }
+/* サイドパネルを開くボタンの行（購入リンク / Wiki / コメント / メディア） */
+.Control__panels__row { display: flex; align-items: center; gap: var(--space-l); padding: var(--space-l) var(--space-3xl); border-bottom: var(--border-width) solid var(--color-panel-border); flex-wrap: wrap; }
+/* アイコン化（2026-12-13）: 左上の⚙／検索（--font-size-4）より
+   タイプスケール1段上（--font-size-5、1.25倍） */
+/* 背景・枠は無しでアイコンだけ並べる（2026-12-13 本人指示。アイコン幅の
+   違いで枠の大きさが揃わないため）。当たり判定は全ボタン同じ正方形に揃え、
+   ホバー時だけ背景でフィードバックする */
+.Control__panels__button {
+  background: none; color: var(--color-text); border: none;
+  border-radius: var(--radius-button); padding: var(--space-none);
+  width: calc(var(--font-size-5) * 2); height: calc(var(--font-size-5) * 2);
+  display: grid; place-items: center;
+  font-size: var(--font-size-5); cursor: pointer;
+}
+.Control__panels__button:hover { background: var(--color-row-hover); }
+/* 曲リストの行は検索結果の行と見た目を共有する（共通の行スタイル） */
+.Control__tracklist__row, .Search__results__row {
+  display: flex; align-items: center; gap: var(--space-xl); padding: var(--space-l) var(--space-3xl);
+  cursor: pointer; font-size: var(--font-size-3);
+}
+.Control__tracklist__row:hover, .Search__results__row:hover { background: var(--color-row-hover); }
+.Control__tracklist__info, .Search__results__info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.Control__tracklist__title, .Search__results__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.Control__tracklist__artist, .Search__results__artist { font-size: var(--font-size-2); color: var(--color-text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.Control__tracklist__duration, .Search__results__duration { color: var(--color-text-faint); font-size: var(--font-size-2); flex: none; }
+
+/* ---------- ドラッグ帯（上部40px）の下へ上部UIを下げる（常時） ---------- */
+.Control__panel__box { padding-top: calc(var(--drag-band-height) + var(--space-l)); }
+
+/* Your Computer（ローカル）以外ではローカル用コントロールを消す
+   （2026-12-13 お兄ちゃん指示）。
+   埋め込み（Bandcamp / YouTube）は埋め込み側に再生UIがあるため、
+   タイトル・作家名・⏮⏸⏭・シークバー・アルバムバー・曲順表示・
+   トラックリストを全部消す。⚙／検索とパネルボタン行、下部中央
+   アイコンは残す。クラスは overlay.js が付ける。
+   Apple Music（MusicKit）は画面を持たないヘッドレス再生で、消すと
+   再生UIが何も無くなる（2026-12-13 実機報告）。そのため Apple では
+   タイトル・作家名・⏮⏸⏭・シークバーを残し（control.js が Apple を
+   操作する配線済み）、ローカル専用の Random/Loop・アルバムバー・
+   曲順表示・トラックリストだけを消す。クラスは apple.js が付ける */
+body.embed-controls-hidden #nowInfo,
+body.embed-controls-hidden #prevBtn,
+body.embed-controls-hidden #playBtn,
+body.embed-controls-hidden #nextBtn,
+body.embed-controls-hidden #shuffleBtn,
+body.embed-controls-hidden #loopBtn,
+body.embed-controls-hidden #seekRow,
+body.embed-controls-hidden #albumBar,
+body.embed-controls-hidden #orderStatus,
+body.embed-controls-hidden #tracklist,
+body.apple-controls-hidden #albumBar,
+body.apple-controls-hidden #orderStatus { display: none; }
+/* 30秒プレビューは単曲再生で前後曲が無いため ⏮⏭ を無効化する
+   （apple.js が disabled と body.apple-preview を同期する） */
+body.apple-preview #prevBtn,
+body.apple-preview #nextBtn { opacity: var(--opacity-disabled); cursor: default; }
+
+/* Bandcamp 埋め込み表示中、メインペインのパネルは空き領域のクリックを
+   埋め込みへ透過させる（2026-12-13 実機動画）。パネルは inset 全面＋
+   pointer-events:auto のため、開いている間は埋め込み上部バー
+   （タイトル／download・share／シークバー）が全面遮蔽されていた。
+   ボタン等の操作要素だけ受け付け、検索ペイン・サイドペイン表示中は
+   従来どおり全面で受ける（スクロール・行クリックを壊さない） */
+body.bc-embed-active .Control__panel__box.open:has(> #mainPane:not([hidden])) {
+  pointer-events: none;
+}
+body.bc-embed-active .Control__panel__box.open:has(> #mainPane:not([hidden]))
+  :is(button, input, select, textarea, a, label) {
+  pointer-events: auto;
+}

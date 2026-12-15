@@ -5,10 +5,7 @@ const ASSET_HASHES = {
   "./index.html": "342891ca4761eb2ddddac5e405b4877112314c4fb84f906b5f3c8a7f2852acb3",
   "./panel.html": "2e21aefba46a10d20611d8f3b0f3a528c70eb95f2af8bc503483f72b3abed9a9",
   "./manifest.webmanifest": "4a078ec1c6d18c7811d3e58baf9c40df5c0c0d3ecc06c3bb133eb528827118c1",
-  "./icon-192.png": "d97dc4c4285e6aac95910399d429170aa2a3374e53793e467077e4edb6126c75",
-  "./icon-512.png": "3c3917fc7650227dc94750f7cfdb4d08dc81ee631c1d0bf37ad3058c1a13d0f7",
   "./about.html": "dc1e5570e02547a14efa19979493f61d8499a19d9b14cb3082f72b966105a432",
-  "./screenshot.png": "4855ce2151a8e1421f9fb40663cff848746645cf86418fb283cf63fcd040ccdd",
   "./common/common.css": "ec548b5ba4b9f961e87d0ebc2cd9a2f720e3c679c2f51488cf9d1ed2b26349fd",
   "./pages/home/home.css": "340948e3b5eae04d7d06e3f8a7ccc2331d0d147d50ca8b281b7513ea33df0d8e",
   "./pages/playback/local/local.css": "de1d5b88ce594876d2216e62c25e08d53d9a588715e325e9fcab66fc2c4cda3a",
@@ -73,8 +70,7 @@ const ASSET_HASHES = {
 };
 /* ASSET_MANIFEST:END */
 const SHELL = [
-  "./", "./index.html", "./panel.html", "./manifest.webmanifest", 
-  "./icon-192.png", "./icon-512.png", "./about.html", "./screenshot.png", 
+  "./", "./index.html", "./panel.html", "./manifest.webmanifest", "./about.html", 
   "./common/common.css", "./pages/home/home.css", "./pages/playback/local/local.css", "./pages/playback/youtube/youtube.css", 
   "./pages/playback/bandcamp/bandcamp.css", "./pages/playback/apple/apple.css", "./pages/overlay/overlay.css", "./pages/control/control.css", 
   "./pages/search/search.css", "./pages/settings/settings.css", "./common/sidepanel.css", "./pages/buy/buy.css", 

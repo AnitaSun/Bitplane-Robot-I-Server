@@ -23,6 +23,7 @@ music = load("bc-music.py")
 dg = load("discogs.py")
 yt = load("youtube.py")
 am = load("apple.py")
+store = load("store.py")
 
 pass_count = 0
 failures = []
@@ -444,6 +445,47 @@ if _shutil.which("openssl"):
            "apple main: P-256 でない鍵 → key-invalid")
 else:
     print("SKIP | apple JWT: openssl が無いため署名検証を省略")
+
+# ---- store: スラッグと候補生成 ----
+eq(store.slugify("Björk"), "bjork", "store slugify: Björk→bjork")
+eq(store.slugify("The Chemical Brothers"), "thechemicalbrothers", "store slugify: 空白除去")
+eq(store.build_candidates("Björk", "https://bjork.com/")[1], ("https://shop.bjork.com/", "official-subdomain"), "store candidates: shop.bjork.com")
+eq(store.build_candidates("The Chemical Brothers", "https://www.thechemicalbrothers.com/")[0], ("https://store.thechemicalbrothers.com/", "official-subdomain"), "store candidates: store.thechemicalbrothers.com")
+eq(("https://store.chemicalbrothers.com/", "slug-store") in store.build_candidates("The Chemical Brothers", ""), True, "store candidates: the無しスラッグ")
+eq(store.build_candidates("Björk", "https://127.0.0.1/"), [("https://store.bjork.com/", "slug-store"), ("https://shop.bjork.com/", "slug-shop"), ("https://bjork.booth.pm/", "booth-guess")], "store candidates: IP公式URLは無視＋BOOTH推測候補")
+eq(store.official_host("https://localhost/"), ("", ""), "store official_host: localhost拒否")
+eq(len(store.build_candidates("A Very Long Artist Name Here", "https://example.com/")) <= 8, True, "store candidates: 上限8")
+eq(store.page_looks_like_store("<title>Björk Shop</title> merch cart", "Björk"), True, "store判定: 名前+ストア語")
+eq(store.page_looks_like_store("<title>Shop</title> products checkout", "Björk"), False, "store判定: 名前なし不採用")
+eq(store.page_looks_like_store("bjork.com domain for sale shop", "Björk"), False, "store判定: 駐車不採用")
+eq(store.page_looks_like_store("The Chemical Brothers official store", "The Chemical Brothers"), True, "store判定: 複数語名")
+eq(store.host_is_public("127.0.0.1"), False, "store SSRF: IP拒否")
+eq(store.host_is_public("localhost"), False, "store SSRF: localhost拒否")
+# ---- store: 検索パース・除外・スコア・キュー ----
+_ddg = '<a class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fshop.bjork.com%2F">Björk Official Shop</a><a class="result__snippet">merch</a>'
+eq(store.parse_ddg_html(_ddg)[0]["url"], "https://shop.bjork.com/", "store検索: DDG uddg展開")
+import base64 as _b64
+_bing = '<h2><a href="https://www.bing.com/ck/a?u=a1' + _b64.urlsafe_b64encode(b"https://store.example.com/").decode().rstrip("=") + '">Official Store</a></h2>'
+eq(store.parse_bing_html(_bing)[0]["url"], "https://store.example.com/", "store検索: Bing ck/a展開")
+eq(store.is_excluded("https://en.wikipedia.org/wiki/Bjork"), True, "store検索: wikipedia除外")
+eq(store.is_excluded("https://bjork.bandcamp.com/"), True, "store検索: bandcamp除外")
+eq(store.is_excluded("https://shop.bjork.com/"), False, "store検索: 公式shop残る")
+eq(store.score_candidate({"url":"https://shop.bjork.com/","title":"Björk Official Shop","snippet":""}, "Björk", "https://bjork.com/") > store.score_candidate({"url":"https://example.com/","title":"stuff","snippet":""}, "Björk", "https://bjork.com/"), True, "store検索: スコア順")
+eq(store.search_queries("Björk")[0], '"Björk" official store merch', "store検索: クエリ")
+eq(hasattr(store, "claude_judge"), False, "store: Muse API経路なし")
+eq(hasattr(store, "enqueue_judgement"), True, "store: 判定キューあり")
+eq(store.score_candidate({"url":"https://www.bjork.com/","title":"Björk Official","snippet":""}, "Björk", "https://bjork.com/") < 30, True, "store検索: 公式トップ減点")
+eq(any("BOOTH" in q for q in store.search_queries("BITPLANE")), True, "store検索: BOOTHクエリあり")
+eq(any(q.startswith("site:booth.pm") for q in store.search_queries("BITPLANE")), True, "store検索: site:booth.pmクエリあり")
+eq(store.is_excluded("https://bitplane.booth.pm/"), False, "store検索: booth.pmは除外しない")
+eq(store.score_candidate({"url":"https://bitplane.booth.pm/","title":"BITPLANE - BOOTH","snippet":""}, "BITPLANE", "") > store.score_candidate({"url":"https://example.com/bitplane","title":"BITPLANE","snippet":""}, "BITPLANE", ""), True, "store検索: BOOTHサブドメインを加点")
+eq(store.page_looks_like_store("<title>BITPLANE - BOOTH</title> 商品をカートに入れる", "BITPLANE"), True, "store判定: BOOTHページ（日本語ストア語）")
+import tempfile as _tf, os as _os, json as _json
+with _tf.NamedTemporaryFile("w", suffix=".json", delete=False) as _f:
+    _json.dump({"BITPLANE": {"url": "https://bitplane.booth.pm/"}}, _f); _rp = _f.name
+_old_rp = store.RESULTS_PATH; store.RESULTS_PATH = _rp
+eq(store.find_store("BITPLANE", "")[0], {"url": "https://bitplane.booth.pm/", "via": "sakurako-judged"}, "store: 桜子判定済みBOOTHは実地検証なしで返す")
+store.RESULTS_PATH = _old_rp; _os.unlink(_rp)
 
 print("RELAY SUMMARY: pass=%d fail=%d" % (pass_count, len(failures)))
 if failures:

@@ -1,0 +1,8 @@
+/* Bitplane Robot I — 購入パネル固有の見た目
+   アーティスト名＋ Bandcamp / Official Store の大きなリンクだけ（見出しなし）。
+   セルの基本形は作者情報のリンクセル（ArtistPanel__linkCell）を流用し、
+   ここでは2列の大きなセルに広げる。 */
+.BuyPanel__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m); padding-top: var(--space-l); }
+.BuyPanel__cell { padding: var(--space-4xl) var(--space-m); gap: var(--space-m); }
+.BuyPanel__cell .ArtistPanel__linkIcon { font-size: var(--font-size-6); }
+.BuyPanel__cell .ArtistPanel__linkLabel { font-size: var(--font-size-3); }

@@ -14,7 +14,7 @@ Try it: https://bitplane.info/player/ (desktop browsers)
 - **Your computer** — local audio files, with album art, track order,
   shuffle and loop
 - **Bandcamp** — search, mount an artist or album, play, and buy
-- **YouTube / YouTube Music** — paste a URL or search
+- **YouTube** — paste a URL or search
 - **Apple Music** — sign in with your Apple ID and play from the catalog
 
 ## Side panels
@@ -35,4 +35,4 @@ window controls, a separate panel window, and Bandcamp sign-in:
   Simplified Chinese.
 - Some features (artist info, Apple Music tokens, search relays) talk to
   a small server-side relay. API keys are not included in this repository.
-- This is pre-1.0 software, built first for its author's own daily use.
+- Version 1.0.0 (2026-12-15), built first for its author's own daily use.
