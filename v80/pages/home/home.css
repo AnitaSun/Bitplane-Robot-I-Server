@@ -1,0 +1,41 @@
+/* Bitplane Robot I — トップ（音楽を聞く画面そのもの）
+   #stage 自体が正方形の寸法を持ち、#jacket はその全面に広がる。
+   #edgeProgress はユーザー決定で現行どおり #jacket の子（下端プログレス）。 */
+.Top__stage__frame {
+  position: relative;
+  width: var(--stage-size);
+  aspect-ratio: var(--aspect-stage);
+  overflow: hidden;
+}
+.Top__jacket__box {
+  position: absolute; inset: var(--space-none);
+  background: var(--color-jacket-bg); overflow: hidden; user-select: none;
+}
+/* ジャケは縦いっぱい・左右中央クロップで正方形に見せる（余白・レターボックスなし）。
+   ステージ自体が正方形（辺＝ウィンドウ高さ、横が狭いときは幅）なので cover で足りる */
+.Top__art__img { position: absolute; inset: var(--space-none); width: 100%; height: 100%; object-fit: cover; object-position: center center; display: none; }
+.Top__empty__box {
+  position: absolute; inset: var(--space-none); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: var(--space-2xl); text-align: center; padding: var(--space-7xl);
+  background: linear-gradient(145deg, var(--color-empty-grad-a), var(--color-empty-grad-b));
+}
+.Top__empty__title { font-size: var(--font-size-6); font-weight: 700; letter-spacing: var(--letter-spacing-title); }
+.Top__empty__sub { font-size: var(--font-size-3); color: var(--color-text-dim); line-height: var(--line-height-loose); }
+.Top__empty__button, .Settings__folder__button {
+  background: var(--color-accent); color: var(--color-on-accent); border: 0; border-radius: var(--radius-button);
+  padding: var(--space-xl) var(--space-5xl); font-size: var(--font-size-3); font-weight: 700; cursor: pointer;
+}
+.Top__empty__button.ghost { background: var(--color-btn-ghost-bg); }
+.Top__empty__link {
+  background: none; border: 0; padding: var(--space-xs) var(--space-s); cursor: pointer;
+  color: var(--color-text-dim); font-size: var(--font-size-2);
+  text-decoration: underline; text-underline-offset: var(--space-s);
+}
+.Top__empty__link:hover { color: var(--color-text); }
+.Top__empty__status { font-size: var(--font-size-2); color: var(--color-text-dim); line-height: var(--line-height-status); }
+.Top__progress__track { position: absolute; left: var(--space-none); right: var(--space-none); bottom: var(--space-none); height: var(--progress-height); background: var(--color-progress-track); z-index: var(--z-progress); }
+.Top__progress__fill { height: 100%; width: var(--progress-fill-start); background: var(--color-progress); }
+/* YouTube 動画表示中はステージをウィンドウ全面（殻側で 16:9 にリサイズされる。
+   ブラウザ単体ではウィンドウの形そのまま）にして、動画をレターボックス二重にしない。
+   ジャケ表示に戻ると正方形ステージへ戻る */
+body.yt-video-mode .Top__stage__frame { width: 100vw; height: 100vh; aspect-ratio: auto; }

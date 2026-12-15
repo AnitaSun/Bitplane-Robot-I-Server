@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-version" content="v80">
+<title data-i18n="common.appName">Bitplane Robot I</title>
+<script>
+// スマートフォン（User-Agent 判定。画面幅では判定しない）からのアクセスは、
+// プレイヤー本体を起動せず案内ページへ振り分ける。?pc=1 が付いていれば振り分けない
+// （案内ページの「PC 版を表示する」リンク用）。Electron 版・PC ブラウザの UA には
+// 以下のパターンは含まれないため誤判定しない。
+(function () {
+  try {
+    var ua = navigator.userAgent || "";
+    // 上部40pxは常にドラッグ帯として空ける（v46〜。CSS 側で常時適用）。
+    // is-electron クラスは殻判定の目印として残す（描画前に付けるため head で判定）
+    if (/Electron\//.test(ua)) document.documentElement.classList.add("is-electron");
+    if (/[?&]pc=1(&|$)/.test(location.search)) return;
+    var isPhone = /iPhone|iPod|Windows Phone|BlackBerry|Opera Mini|IEMobile/i.test(ua)
+      || (/Android/i.test(ua) && /Mobile/i.test(ua));
+    if (isPhone) location.replace("./about.html");
+  } catch (e) {}
+})();
+</script>
+<script>
+// 起動ウォッチドッグ: 資産の版混在などで main.js の初期化が完了しない場合、
+// コンソールを見なくても分かるよう画面に知らせる（2026-12-05 実機事故:
+// 新版 main.js が旧版 overlay.js を掴み、import 時点で初期化ごと失敗した。
+// モジュールが死ぬとアプリ側のコードは一切動けないため、この監視だけは
+// 素のスクリプトで head に置く）。正常起動時は main.js が __appReady を立てる。
+window.__bootTimer = setTimeout(function () {
+  if (window.__appReady) return;
+  var b = document.getElementById("bootError");
+  if (b) b.hidden = false;
+}, 9000);
+// 修復: SW とキャッシュを全部捨てて、素のネットワークから読み直す
+window.__bootRepair = function () {
+  var jobs = [];
+  try {
+    if ("serviceWorker" in navigator) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+    if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+  } catch (e) {}
+  Promise.all(jobs).catch(function () {}).then(function () {
+    location.replace(location.pathname + "?upd=" + Date.now());
+  });
+};
+</script>
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../v62/icon-192.png">
+<link rel="stylesheet" href="common/common.css">
+<link rel="stylesheet" href="pages/home/home.css">
+<link rel="stylesheet" href="pages/playback/local/local.css">
+<link rel="stylesheet" href="pages/playback/youtube/youtube.css">
+<link rel="stylesheet" href="pages/playback/bandcamp/bandcamp.css">
+<link rel="stylesheet" href="pages/playback/apple/apple.css">
+<link rel="stylesheet" href="pages/overlay/overlay.css">
+<link rel="stylesheet" href="pages/control/control.css">
+<link rel="stylesheet" href="pages/search/search.css">
+<link rel="stylesheet" href="pages/settings/settings.css">
+<link rel="stylesheet" href="common/sidepanel.css">
+<link rel="stylesheet" href="pages/buy/buy.css">
+<link rel="stylesheet" href="pages/artist/artist.css">
+<link rel="stylesheet" href="pages/comments/comments.css">
+<link rel="stylesheet" href="pages/media/media.css">
+<link rel="stylesheet" href="pages/discography/discography.css">
+</head>
+<body>
+<!-- UI アイコンは Font Awesome Free 6.5.2 (Solid) の SVG パスを inline SVG 化して使用。
+     Font Awesome Free License: Icons: CC BY 4.0, Code: MIT License. Copyright Fonticons, Inc. https://fontawesome.com -->
+<!-- 画面ごとの HTML は pages/<page>/<page>.html のフラグメントに分かれており、
+     main.js が起動時に #stage / #panel へ配置する（HTML/js/css が画面単位で 1:1）。 -->
+<div>
+  <div id="stage" class="Top__stage__frame"></div>
+  <div id="toast" class="Common__toast__box" hidden></div>
+  <div id="updateBanner" class="Common__update__banner" hidden>
+    <span class="Common__update__text" data-i18n="common.updateAvailable">新しいバージョンがあります</span>
+    <button id="updateBannerBtn" class="Common__update__button" data-i18n="common.updateNow">今すぐ更新</button>
+    <button id="updateBannerClose" class="Common__update__close" title="閉じる" data-i18n-title="common.close">×</button>
+  </div>
+  <div id="bootError" class="Common__boot__error" hidden>
+    <span class="Common__boot__text" data-i18n="common.bootError">アプリの版が混在しているため、起動できませんでした</span>
+    <button class="Common__boot__button" onclick="window.__bootRepair()" data-i18n="common.bootRepair">更新して読み直す</button>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

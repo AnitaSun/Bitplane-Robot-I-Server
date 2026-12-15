@@ -1,0 +1,21 @@
+<!-- app-version: v80 -->
+<!-- 一番上は空白のドラッグ帯（2026-12-13 お兄ちゃん指示）。Electron では
+     -webkit-app-region: drag、C# 殻では shim の透明ストリップが同じ場所で
+     ネイティブドラッグを受ける。コントロール類はこの帯の下に置く -->
+<div id="dragBand" class="Overlay__drag__band" aria-hidden="true"></div>
+<!-- 下部中央のアイコン列（2026-12-13 お兄ちゃん指示）: 左から
+     ハンバーガー（コントロールパネル開閉）/ eject（埋め込みを解除してジャケット表示に戻す）/
+     ジャケ表示・動画表示。アイコンは Font Awesome Free 6.5.2 (Solid) の
+     SVG パスを inline 化（ライセンス表記は index.html 冒頭）。文字ラベルは
+     aria-label / title に置き、data-i18n で言語切替する（#ytToggle は
+     モード依存のため data-i18n を付けず overlay.js が再描画する） -->
+<div id="embedTools" class="Overlay__embed__tools">
+<button id="panelShowBtn" class="Overlay__tool__button" hidden title="コントロールパネルを表示" aria-label="コントロールパネルを表示" data-i18n-title="overlay.showPanel" data-i18n-aria-label="overlay.showPanel" aria-pressed="false"><svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M0 88C0 74.7 10.7 64 24 64H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24C10.7 112 0 101.3 0 88zM0 256c0-13.3 10.7-24 24-24H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24c-13.3 0-24-10.7-24-24zM448 424c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24s10.7-24 24-24H424c13.3 0 24 10.7 24 24z"/></svg></button>
+<button id="panelCloseBtn" class="Overlay__tool__button" hidden title="コントロールパネルを閉じる" aria-label="コントロールパネルを閉じる" data-i18n-title="overlay.hidePanel" data-i18n-aria-label="overlay.hidePanel" aria-pressed="true"><svg viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg></button>
+<button id="embedClose" class="Overlay__tool__button" hidden title="ジャケット表示に戻す" aria-label="ジャケット表示に戻す" data-i18n-title="overlay.backToJacket" data-i18n-aria-label="overlay.backToJacket"><svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M224 32c13.5 0 26.3 5.6 35.4 15.6l176 192c12.9 14 16.2 34.3 8.6 51.8S419 320 400 320H48c-19 0-36.3-11.2-43.9-28.7s-4.3-37.7 8.6-51.8l176-192C197.7 37.6 210.5 32 224 32zM0 432c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48s-21.5 48-48 48H48c-26.5 0-48-21.5-48-48z"/></svg></button>
+<button id="ytToggle" class="Overlay__tool__button" hidden title="ジャケを表示" aria-label="ジャケを表示"><svg class="Overlay__yt__iconArt" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M0 96C0 60.7 28.7 32 64 32H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM160 200a40 40 0 1 0 0-80 40 40 0 1 0 0 80zM45.5 433.9c6.2 8.3 16 13.1 26.4 13.1H440.1c10.4 0 20.2-4.8 26.4-13.1s7.6-19 3.9-28.6L363.3 131.8c-4.8-12.3-16.5-20.4-29.7-20.5s-25 7.9-30 20.2L243 283.6l-64.6-86.1c-5.9-7.9-15.2-12.5-25.1-12.5s-19.1 4.7-25 12.6L41.7 405.3c-3.7 9.6-2.4 20.3 3.8 28.6z"/></svg><svg class="Overlay__yt__iconVideo" viewBox="0 0 576 512" aria-hidden="true" hidden><path fill="currentColor" d="M0 128C0 92.7 28.7 64 64 64H320c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128zM559.1 99.8c10.4 5.6 16.9 16.4 16.9 28.2V384c0 11.8-6.5 22.6-16.9 28.2s-23.1 5.3-33.1-.9l-96-60V160.7l96-60c10-6.3 22.7-6.6 33.1-.9z"/></svg></button>
+</div>
+<div id="hoverZone" class="Overlay__hover__zone"></div>
+<button id="artPrev" class="Overlay__artnav__button prev" hidden title="前のジャケ候補" data-i18n-title="overlay.prevArt"><svg viewBox="0 0 320 512" aria-hidden="true"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></button>
+<button id="artNext" class="Overlay__artnav__button next" hidden title="次のジャケ候補" data-i18n-title="overlay.nextArt"><svg viewBox="0 0 320 512" aria-hidden="true"><path fill="currentColor" d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></button>
+<button id="artSave" class="Overlay__artsave__button" hidden data-i18n="overlay.saveArt">Save the album art</button>

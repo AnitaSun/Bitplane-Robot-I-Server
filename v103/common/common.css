@@ -1,0 +1,182 @@
+/* Bitplane Robot I — 共通 CSS
+   デザイン値（色・サイズ・余白・境界・z-index 等）はすべて CSS Variables 経由でのみ指定する。
+   フォントサイズは6段階のタイプスケール（--font-size-1〜6）に集約。
+   画面ごとのルールは pages/<page>/<page>.css に分かれる（HTML/js/css が画面単位で 1:1）。
+   共通は common/（common.css / sidepanel.css ＋ 共通js）。 */
+:root {
+  /* ===== 共通: 色 ===== */
+  --color-page-bg: #0b0b0c;
+  --color-text: #eeeeee;
+  --color-text-sub: #bbbbbb;
+  --color-text-dim: #999999;
+  --color-text-faint: #888888;
+  --color-accent: #cc0000;
+  --color-panel-border: #26262a;
+  --color-btn-ghost-bg: #333333;
+  --color-on-accent: #ffffff;
+
+  /* ===== 共通: タイプスケール（6段階） ===== */
+  --font-size-1: 11px; /* 最小: 曲順ステータス、デバッグ本文 */
+  --font-size-2: 12px; /* 小: 見出し、状態表示、時刻、サブテキスト */
+  --font-size-3: 14px; /* 標準: ボタン、曲名、リスト、入力 */
+  --font-size-4: 16px; /* 中: Back、設定行、アイコン */
+  --font-size-5: 20px; /* 大: 再生アイコン等 */
+  --font-size-6: 26px; /* 最大: 空状態タイトル、候補 ‹ › */
+  --font-family-base: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+  --font-family-mono: Consolas, "Courier New", monospace;
+  --line-height-loose: 1.7;
+  --line-height-status: 1.6;
+  --line-height-debug: 1.5;
+  --letter-spacing-title: .06em;
+  --letter-spacing-head: .12em;
+
+  /* ===== 共通: 余白 ===== */
+  --space-none: 0;
+  --space-xs: 2px;
+  --space-s: 4px;
+  --space-m: 6px;
+  --space-l: 8px;
+  --space-xl: 10px;
+  --space-2xl: 12px;
+  --space-3xl: 14px;
+  --space-4xl: 16px;
+  --space-5xl: 18px;
+  --space-6xl: 20px;
+  --space-7xl: 24px;
+
+  /* ===== 共通: 形・境界・不透明度 ===== */
+  --radius-button: 8px;
+  --radius-input: 8px;
+  --radius-icon: 8px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+  --border-width: 1px;
+  --opacity-disabled: .55;
+
+  /* ===== 共通: 重なり順（z-index） ===== */
+  --z-yt: 2;
+  --z-dragband: 6;
+  --z-hoverzone: 3;
+  --z-progress: 4;
+  --z-panel: 5;
+  --z-settings: 6;
+  --z-overlay: 7;
+  --z-debug: 8;
+  --z-toast: 50;
+
+  /* ===== トップ ===== */
+  --stage-size: min(100vw, 100vh);
+  --aspect-stage: 1 / 1;
+  --color-jacket-bg: #1a1a1d;
+  --color-empty-grad-a: #232327;
+  --color-empty-grad-b: #141416;
+  --color-progress: #cc0000;
+  --color-progress-track: rgba(255, 255, 255, .14);
+  --progress-height: 4px;
+  --progress-fill-start: 0%;
+
+  /* ===== 上に重なるUI ===== */
+  --color-embed-bg: #000000;
+  --color-close-bg: rgba(0, 0, 0, .65);
+  --artnav-size: 44px;
+  --hover-zone-height: 34px;
+  --aspect-video: 16 / 9;
+  /* ドラッグ帯（タイトルバー領域）の高さ。一番上の領域はウィンドウを掴む場所
+     として常に空ける（2026-12-13 お兄ちゃん指示: Electron 版同様、殻でも
+     ブラウザでも上端にコントロールを張り付けない）。UI の上端はこの帯の下に置く */
+  --drag-band-height: 40px;
+  /* 下部中央のアイコン列（ハンバーガー / eject / ジャケ・動画） */
+  --toolbtn-size: 40px;
+  --toolbtn-gap: var(--space-l);
+  --toolbtn-bottom: var(--space-2xl);
+
+  /* ===== コントロールUI ===== */
+  --color-overlay-bg: rgba(0, 0, 0, .72);
+  --color-row-hover: #1e1e21;
+  --color-row-playing: #232326;
+  --seek-height: 4px;
+  --panel-transition: .28s;
+
+  /* ===== 検索 ===== */
+  --color-input-bg: #232327;
+  --color-input-border: #3a3a40;
+
+  /* ===== 設定 ===== */
+  --color-settings-bg: rgba(12, 12, 14, .88);
+  --color-switch-off: #444444;
+  --color-switch-knob: #ffffff;
+  --switch-width: 46px;
+  --switch-height: 26px;
+  --switch-knob: 20px;
+  --switch-travel: 20px;
+  --switch-knob-offset: 3px;
+  --switch-transition: .2s;
+  --color-debug-warn: #d9a514;
+  --color-debug-error: #ff7a70;
+
+  /* ===== 共通: トースト ===== */
+  --color-toast-bg: rgba(20, 20, 22, .94);
+  --color-toast-border: #333333;
+  /* トーストは下部中央のアイコン列（bottom 12px＋高さ40px）の上に逃がす。
+     重なるとアイコンが押せなくなる（E2E で実証） */
+  --toast-bottom: calc(var(--toolbtn-bottom) + var(--toolbtn-size) + var(--space-l));
+}
+
+/* ---------- 共通: 土台 ---------- */
+/* hidden 属性は display:flex 等のクラス指定に負けないよう全体で潰す
+（個別の [hidden] 上書きは置かない） */
+[hidden] { display: none !important; }
+* { box-sizing: border-box; margin: var(--space-none); padding: var(--space-none); }
+html, body { height: 100%; }
+body {
+  background: var(--color-page-bg);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  display: flex; align-items: flex-start; justify-content: center;
+  -webkit-app-region: drag;
+}
+button, input, select { -webkit-app-region: no-drag; font-family: inherit; }
+.Common__toast__box {
+  position: fixed; left: 50%; bottom: var(--toast-bottom); transform: translateX(-50%);
+  background: var(--color-toast-bg); border: var(--border-width) solid var(--color-toast-border); color: var(--color-text);
+  padding: var(--space-l) var(--space-4xl); border-radius: var(--radius-pill); font-size: var(--font-size-3); z-index: var(--z-toast);
+}
+/* 新版の常駐バナー: 再生中に新版が来たとき、探さなくてよい場所（画面上部）に
+   出し続ける。Electron 版はドラッグ帯（上部40px）の下に出す */
+.Common__update__banner {
+  position: fixed; left: 50%; top: calc(var(--drag-band-height) + var(--space-l)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: var(--space-xl);
+  background: var(--color-toast-bg); border: var(--border-width) solid var(--color-toast-border); color: var(--color-text);
+  padding: var(--space-m) var(--space-2xl); border-radius: var(--radius-pill); font-size: var(--font-size-2); z-index: var(--z-toast);
+  white-space: nowrap;
+}
+.Common__update__button {
+  background: var(--color-accent); color: var(--color-on-accent); border: 0; border-radius: var(--radius-pill);
+  padding: var(--space-xs) var(--space-2xl); font-size: var(--font-size-2); font-weight: 700; cursor: pointer;
+}
+.Common__update__close {
+  background: none; border: 0; color: var(--color-text-sub); font-size: var(--font-size-4); cursor: pointer;
+  padding: var(--space-none) var(--space-s); line-height: 1;
+}
+/* 起動失敗（版混在）の検出表示: モジュールが一切動かない状態でも出る必要が
+   あるため index.html / panel.html の素のウォッチドッグが hidden を外す。
+   トーストより前面（z は toast + 10）に出し、修復ボタンはその場で押せる */
+.Common__boot__error {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-xl);
+  background: var(--color-toast-bg); border: var(--border-width) solid var(--color-accent); color: var(--color-text);
+  padding: var(--space-3xl) var(--space-4xl); border-radius: var(--radius-button); font-size: var(--font-size-3); z-index: calc(var(--z-toast) + 10);
+  text-align: center; max-width: 86vw;
+}
+.Common__boot__button {
+  background: var(--color-accent); color: var(--color-on-accent); border: 0; border-radius: var(--radius-pill);
+  padding: var(--space-s) var(--space-3xl); font-size: var(--font-size-3); font-weight: 700; cursor: pointer;
+}
+
+/* Font Awesome アイコン（inline SVG）: 高さは各ボタンの font-size（タイプスケール）に 1em で追随し、
+   幅は viewBox の比率どおり。色は fill: currentColor で各ボタンの color に従う */
+.Control__controls__button svg, .Control__controls__playButton svg, .Control__album__button svg, .Control__controls__toggle svg,
+.Control__panels__button svg,
+.Overlay__artnav__button svg, .Overlay__tool__button svg, .Control__tracklist__eq svg {
+  display: block; height: 1em; width: auto; margin: var(--space-none) auto;
+}

@@ -251,7 +251,8 @@ def make_developer_token(cfg, pem_text, now=None):
     iat = int(now if now is not None else time.time())
     exp = iat + TOKEN_TTL_SEC
     header = {"alg": "ES256", "kid": cfg["key_id"], "typ": "JWT"}
-    payload = {"iss": cfg["team_id"], "iat": iat, "exp": exp}
+    payload = {"iss": cfg["team_id"], "iat": iat, "exp": exp,
+               "origin": ["https://bitplane.info", "https://example.com"]}
     signing_input = (
         b64url(json.dumps(header, separators=(",", ":")).encode("utf-8"))
         + "."

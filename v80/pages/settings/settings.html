@@ -1,0 +1,35 @@
+<!-- app-version: v80 -->
+<div id="settings" class="Settings__panel__box" hidden>
+        <button id="settingsBack" class="Settings__back__button" data-i18n="common.back">Back &gt;</button>
+        <div class="Settings__row__item"><span data-i18n="settings.languageLabel">言語 / Language</span><select id="localeSel" class="Settings__locale__select" aria-label="言語 / Language" data-i18n-aria-label="settings.languageLabel"><option value="auto">Auto</option><option value="en">English</option><option value="es">Español</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh-Hans">简体中文</option></select></div>
+        <div class="Settings__row__item"><span data-i18n="settings.ytArtFirst">YouTube はジャケから表示</span><label class="Settings__toggle__switch"><input type="checkbox" id="ytArtFirstTgl" class="Settings__toggle__input"><span class="Settings__toggle__slider"></span></label></div>
+        <div class="Settings__head__label" data-i18n="settings.appleMusicHead">Apple Music</div>
+        <!-- 状態表示（#amStatus / #bcStatus / #folderName / #appVersion）は動的なため
+             data-i18n を付けず、settings.js が初期表示と言語切替時の再描画を持つ -->
+        <div class="Settings__row__item"><button id="amLoginBtn" class="Settings__folder__button" data-i18n="settings.amLogin">Apple Music にログイン</button><button id="amLogoutBtn" class="Settings__folder__button" hidden data-i18n="common.logout">ログアウト</button><span id="amStatus" class="Settings__folder__name">状態を確認中…</span></div>
+        <div class="Settings__guidance__text" data-i18n="settings.amGuidance">ログインすると検索と再生ができます。フル再生には購読が必要で、未購読は30秒プレビューです。</div>
+        <div>
+        <div class="Settings__head__label" data-i18n="settings.bandcampHead">Bandcamp</div>
+        <div class="Settings__row__item"><button id="bcLoginBtn" class="Settings__folder__button" data-i18n="settings.bcLogin">Bandcamp にログイン</button><span id="bcStatus" class="Settings__folder__name">状態を確認中…</span></div>
+        <div class="Settings__guidance__text" data-i18n="settings.bcGuidance">買ったことのあるアルバムはレートリミットに引っかかりにくくなるよ</div>
+        </div>
+        <div class="Settings__head__label" data-i18n="settings.yourComputerHead">Your Computer</div>
+        <div class="Settings__row__item"><button id="pickBtn" class="Settings__folder__button" data-i18n="settings.pickRoot">ルートフォルダを選ぶ</button><span id="folderName" class="Settings__folder__name">未設定</span></div>
+        <div id="libStatus" class="Settings__library__status"></div>
+        <div id="syncStatus" class="Settings__library__sync"></div>
+        <div class="Settings__guidance__text" data-i18n="settings.localGuidance">ファイルが多い、またはネットワークドライブだと、読み込みに時間かかることがあるよ</div>
+        <div class="Settings__head__label" data-i18n="settings.appHead">アプリ</div>
+        <div class="Settings__row__item"><button id="appUpdateBtn" class="Settings__folder__button"><span data-i18n="settings.appUpdate">アプリを最新版に更新</span><span id="appUpdateDot" class="Settings__update__dot" hidden></span></button><span id="appVersion" class="Settings__folder__name"></span></div>
+        <div id="appUpdateNote" class="Settings__update__note" hidden data-i18n="settings.appUpdateNote">新しいバージョンがあります。上のボタンで更新できます（再生中の曲は止まります）。</div>
+      </div>
+
+<div id="debugPanel" class="Settings__debug__box" hidden>
+      <div class="Settings__debug__head">
+        <span class="Settings__debug__title" data-i18n="settings.debugTitle">Debug</span>
+        <button id="debugCopy" class="Settings__debug__button" data-i18n="settings.debugCopy">コピー</button>
+        <button id="debugClear" class="Settings__debug__button" data-i18n="settings.debugClear">クリア</button>
+        <button id="debugClose" class="Settings__debug__button" data-i18n="common.close">閉じる</button>
+      </div>
+      <div id="debugSummary" class="Settings__debug__summary"></div>
+      <div id="debugLog" class="Settings__debug__log"></div>
+    </div>

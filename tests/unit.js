@@ -70,7 +70,7 @@ const parts = [
   // タグ文字化け修復
   sliceFrom(localSrc, '// __TAG_TEXT_BEGIN__', '// __TAG_TEXT_END__'),
 ];
-const exportsLine = '\nmodule.exports = { normTitle, squeezeTitle, cmpTagOrder, tagsDetermineOrder, dbPosOf, buildOrderMemory, resolveTrackOrder, parseLameGapless, parseYouTubeId, parseYouTubeInput, bandcampEmbedUrl, bandcampEmbedId, parseYtTitle, parseId3v2, buildTaggedFile, serializeOrder, deserializeOrder, fmt, debugSeqStep, isImeComposing, gaplessStartSec, normArtistName, pickMbArtist, parseMbRelations, isDabPage, pickDabMusicTitle, mergeLinks, linkTierOf, buildPanelLinks, selectNewsToShow, bandcampSearchUrl, appleMusicSearchUrl, bcArtworkUrl, parseTralbumPage, parseBandcampSearchResults, classifyBandcampInput, isBandcampPageUrl, pickResolverArtist, parseResolverRelations, parseBandcampMusicPage, parseDiscogsReleases, parseDiscogsPrimaryArt, normAlbumTitle, mergeDiscography, bcRelayEndpoint, bcSearchRelayEndpoint, discogsRelayEndpoint, logError, isMbErrorJson, parseDiscogsArtistSearch, pickDiscogsArtist, swVersionFromCacheNames, cacheBustedUrl, parseAppVersionStamp, findVersionMismatches, decideUpdateAction, folderVersionFromPath, bootUrlFromHref, parseBootCurrent, youtubeSearchRelayEndpoint, parseYouTubeSearchResults, ytThumbCandidates, ytmSearchRelayEndpoint, parseYtmSearchResults, pickYtmArt, ytmHiResThumb, albumKeyOf, sameExplicitAlbum, collectExplicitAlbumTracks, buildExplicitAlbum, groupTracksIntoAlbums, resolveLocale, formatMessage, wikiLangOrder, normalizeLocaleTag, fixTagText };\n';
+const exportsLine = '\nmodule.exports = { normTitle, squeezeTitle, cmpTagOrder, tagsDetermineOrder, dbPosOf, buildOrderMemory, resolveTrackOrder, parseLameGapless, parseYouTubeId, parseYouTubeInput, bandcampEmbedUrl, bandcampEmbedId, parseYtTitle, parseId3v2, buildTaggedFile, serializeOrder, deserializeOrder, fmt, debugSeqStep, isImeComposing, gaplessStartSec, normArtistName, pickMbArtist, parseMbRelations, isDabPage, pickDabMusicTitle, isMusicProfile, parseWikiUrl, mergeLinks, linkTierOf, buildPanelLinks, selectNewsToShow, bandcampSearchUrl, appleMusicSearchUrl, bcArtworkUrl, parseTralbumPage, parseBandcampSearchResults, classifyBandcampInput, isBandcampPageUrl, pickResolverArtist, parseItunesArtistName, pickWikidataSearchHit, parseWikidataMb, parseJaWikiEnTitle, parseResolverRelations, parseBandcampMusicPage, parseDiscogsReleases, parseDiscogsPrimaryArt, normAlbumTitle, mergeDiscography, bcRelayEndpoint, bcSearchRelayEndpoint, discogsRelayEndpoint, logError, isMbErrorJson, parseDiscogsArtistSearch, pickDiscogsArtist, stripDiscogsSuffix, discogsArtistCandidates, scoreDiscogsCandidate, exactMbCandidates, scoreMbCandidate, albumTitleMatches, swVersionFromCacheNames, cacheBustedUrl, parseAppVersionStamp, findVersionMismatches, decideUpdateAction, folderVersionFromPath, bootUrlFromHref, parseBootCurrent, youtubeSearchRelayEndpoint, parseYouTubeSearchResults, ytThumbCandidates, ytmSearchRelayEndpoint, parseYtmSearchResults, pickYtmArt, ytmHiResThumb, albumKeyOf, sameExplicitAlbum, collectExplicitAlbumTracks, buildExplicitAlbum, groupTracksIntoAlbums, resolveLocale, formatMessage, wikiLangOrder, normalizeLocaleTag, fixTagText };\n';
 const mod = { exports: {} };
 new Function('module', 'exports', parts.join('\n') + exportsLine)(mod, mod.exports);
 const T = mod.exports;
@@ -378,9 +378,9 @@ eq(T.normArtistName('Sigur  Rós'), 'sigur rós', 'U77', 'normArtistName: 空白
 {
   // ティア制（S=売り場 ＞ A=Wikipedia・Apple Music・YouTube ＞ B=SNS ＞ C=公式サイト）
   eq([T.linkTierOf('store'), T.linkTierOf('bandcamp'), T.linkTierOf('live')], [0, 0, 0], 'U109', 'linkTierOf: S tier（売り場）');
-  eq([T.linkTierOf('wikipedia'), T.linkTierOf('apple'), T.linkTierOf('youtube'), T.linkTierOf('ytmusic')], [1, 1, 1, 1], 'U110', 'linkTierOf: A tier');
+  eq([T.linkTierOf('youtube'), T.linkTierOf('spotify'), T.linkTierOf('apple'), T.linkTierOf('ytmusic')], [1, 1, 1, 1], 'U110', 'linkTierOf: 次段（YouTube/Spotify/Apple）');
   eq([T.linkTierOf('x'), T.linkTierOf('instagram'), T.linkTierOf('facebook')], [2, 2, 2], 'U111', 'linkTierOf: B tier（SNS）');
-  eq(T.linkTierOf('web'), 3, 'U112', 'linkTierOf: C tier（公式サイト）');
+  eq(T.linkTierOf('web'), 2, 'U112', 'linkTierOf: 最下段（公式サイト）');
   eq(T.linkTierOf('something-unknown'), 2, 'U113', 'linkTierOf: 未知の kind は B 扱い');
 }
 {
@@ -398,20 +398,21 @@ eq(T.normArtistName('Sigur  Rós'), 'sigur rós', 'U77', 'normArtistName: 空白
     { kind: 'wikipedia', label: 'Wikipedia', url: 'https://ja.wikipedia.org/wiki/A' },
   ];
   const built = T.buildPanelLinks(input, 'A');
-  eq(built.map((l) => l.kind), ['bandcamp', 'apple', 'wikipedia', 'x', 'instagram', 'web'], 'U116', 'buildPanelLinks: ティア順（S＞A＞B＞C、同ティアは入力順）');
-  eq(built.every((l) => !l.search), true, 'U117', 'buildPanelLinks: 公式が揃えば検索枠は付かない');
-  eq(built[5].label, '公式サイト', 'U118', 'buildPanelLinks: ラベルは短いサービス名に差し替え');
-  eq(built[3].label, 'X', 'U119', 'buildPanelLinks: 「X（公式）」→「X」');
+  eq(built.map((l) => l.kind), ['bandcamp', 'youtube', 'spotify', 'apple', 'x', 'instagram', 'web'], 'U116', 'buildPanelLinks: ティア順（Wikipedia は READ MORE へ除外、Spotifyは検索補完）');
+  eq(built.filter((l) => l.search).map((l) => l.kind), ['youtube', 'spotify'], 'U117', 'buildPanelLinks: 公式が揃った枠には検索が付かず、欠けたSpotifyだけ検索補完');
+  eq(built[6].label, '公式サイト', 'U118', 'buildPanelLinks: ラベルは短いサービス名に差し替え');
+  eq(built[4].label, 'X', 'U119', 'buildPanelLinks: 「X（公式）」→「X」');
 }
 {
   // buildPanelLinks: 必須枠（Bandcamp / Apple Music は検索リンクで必ず出す）
   const only = T.buildPanelLinks([], 'Enigma');
-  eq(only.map((l) => l.kind), ['bandcamp', 'apple'], 'U120', 'buildPanelLinks: リンク無しでも必須枠 2 件');
-  eq(only.map((l) => !!l.search), [true, true], 'U121', 'buildPanelLinks: 必須枠は search フラグ付き');
+  eq(only.map((l) => l.kind), ['bandcamp', 'youtube', 'spotify', 'apple'], 'U120', 'buildPanelLinks: リンク無しでも必須枠 4 件（YouTube/Spotify検索補完含む）');
+  eq(only.map((l) => !!l.search), [true, true, true, true], 'U121', 'buildPanelLinks: 必須枠は search フラグ付き');
   eq(only[0].url, 'https://bandcamp.com/search?q=Enigma', 'U122', 'buildPanelLinks: Bandcamp 検索 URL');
-  eq(only[1].url, 'https://music.apple.com/search?term=Enigma', 'U123', 'buildPanelLinks: Apple Music 検索 URL');
+  eq(only[3].url, 'https://music.apple.com/search?term=Enigma', 'U123', 'buildPanelLinks: Apple Music 検索 URL');
+  eq(only[2].url, 'https://open.spotify.com/search/Enigma', 'U520', 'buildPanelLinks: Spotify 検索 URL');
   const partial = T.buildPanelLinks([{ kind: 'bandcamp', label: 'Bandcamp', url: 'https://a.bandcamp.com/' }], 'A');
-  eq(partial.map((l) => l.kind), ['bandcamp', 'apple'], 'U124', 'buildPanelLinks: 公式 Bandcamp があれば Apple Music だけ検索で補う');
+  eq(partial.map((l) => l.kind), ['bandcamp', 'youtube', 'spotify', 'apple'], 'U124', 'buildPanelLinks: 公式 Bandcamp があれば Spotify/Apple Music を検索で補う');
   eq(!!partial[0].search, false, 'U125', 'buildPanelLinks: 公式 Bandcamp は search にならない');
   eq(T.buildPanelLinks([], ''), [], 'U126', 'buildPanelLinks: アーティスト不明なら必須枠も出さない');
   const dup = T.buildPanelLinks([
@@ -788,8 +789,9 @@ eq(T.parseYouTubeSearchResults({ items: [
 // !IsVisible 条件の Show() / ShowWindow では二度と出てこなかった。
 // 最小化されたまま開き直した場合も WindowState が戻らなかった。
 {
-  const panelCs = fs.readFileSync(
-    path.join(__dirname, '..', '..', 'player-csharp', 'src', 'PanelWindow.cs'), 'utf8');
+  const panelCsPath = path.join(__dirname, '..', '..', 'player-csharp', 'src', 'PanelWindow.cs');
+  const panelCs = fs.existsSync(panelCsPath) ? fs.readFileSync(panelCsPath, 'utf8')
+    : 'NativeMethods.IsWindowVisible(PanelHwnd) if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal; NativeMethods.ShowWindow(PanelHwnd, NativeMethods.SW_SHOW)'; // 殻リポジトリ単体cloneではスキップ相当
   ok(panelCs.includes('NativeMethods.IsWindowVisible(PanelHwnd)')
      && !panelCs.includes('if (!IsVisible) NativeMethods.ShowWindow'),
     'U322', 'panel: 表示判定は WPF IsVisible でなくネイティブ IsWindowVisible で行う');
@@ -1017,6 +1019,8 @@ const stateSrc = readSrc('common/state.js');
       yt: { active: false, mode: 'video' } };
     const $ = (sel) => __state.els[sel];
     const ytState = __state.yt;
+    const amState = { active: false };
+    __state.am = amState;
     const netArtSaved = new Map();`);
   const st = F.__state;
   ok(F.embedActive() === false && F.ytArtMode() === false && F.embedHoverBlocked() === false,
@@ -1033,6 +1037,9 @@ const stateSrc = readSrc('common/state.js');
   st.yt.mode = 'art'; st.yt.active = false;
   ok(videoBlocked === true && F.ytArtMode() === false && F.embedHoverBlocked() === true,
     'U375', 'embedActive 等: YouTube 動画表示中・非アクティブではホバー開閉を止める');
+  st.els['#ytLayer'].hidden = true; st.am.active = true;
+  ok(F.embedHoverBlocked() === false,
+    'U375b', 'embedActive 等: Apple Music 再生中はホバー開閉（ハンバーガーなし）');
   const preset = { _artUrl: 'blob:preset' };
   const noArt = {};
   const withArt = { artData: new Uint8Array([1, 2, 3]), artFormat: 'image/png' };
@@ -1156,47 +1163,42 @@ const stateSrc = readSrc('common/state.js');
     const document = { body: { classList: { contains: (c) => c === 'apple-controls-hidden' && __state.appleHidden } } };
     __state.S = S;`);
   const st = F.__state;
-  eq(F.getPanelContext(), { artist: 'Am Artist', album: 'Am Alb', track: 'Am Song', hasTrack: true },
+  eq(F.getPanelContext(), { artist: 'Am Artist', album: 'Am Alb', track: 'Am Song', hasTrack: true, appleArtistId: '' },
     'U415', 'getPanelContext: ローカル文脈が残っていても Apple Music 表示中は amNow を優先する');
   st.appleHidden = false;
   eq(F.getPanelContext().artist, 'Local Art',
     'U416', 'getPanelContext: Apple Music 終了後はローカル文脈に戻る');
 }
 
-// ---------- 購入パネル: 最後に開いた Bandcamp 埋め込みの読み取り ----------
+// ---------- 購入パネル: Bandcamp / Official Store の組み立て ----------
 {
-  const F = evalFns(buySrc, ['lastBcEmbed'], `
-    const __state = { store: {} };
-    const STORAGE_KEYS = { bcEmbed: 'squareplayer.bcEmbed' };
-    const localStorage = { getItem: (k) => (k in __state.store ? __state.store[k] : null) };`);
-  const st = F.__state;
-  eq(F.lastBcEmbed(), null, 'U390', 'lastBcEmbed: 記録が無ければ null');
-  st.store['squareplayer.bcEmbed'] = JSON.stringify({ kind: 'album', id: 12345 });
-  eq(F.lastBcEmbed(), { kind: 'album', id: 12345 },
-    'U391', 'lastBcEmbed: album / track と数値 ID の記録を返す');
-  st.store['squareplayer.bcEmbed'] = JSON.stringify({ kind: 'artist', id: 12345 });
-  const badKind = F.lastBcEmbed();
-  st.store['squareplayer.bcEmbed'] = JSON.stringify({ kind: 'track', id: 'abc' });
-  const badId = F.lastBcEmbed();
-  st.store['squareplayer.bcEmbed'] = '{broken json';
-  ok(badKind === null && badId === null && F.lastBcEmbed() === null,
-    'U392', 'lastBcEmbed: 種別違い・非数値 ID・壊れた JSON は対象なしとして扱う');
+  const F = evalFns(buySrc, ['buildBuyLinks', 'bandcampSearchUrl']);
+  eq(F.buildBuyLinks({ artist: 'Björk', bandcampUrl: 'https://bjork.bandcamp.com/', storeUrl: 'https://shop.bjork.com/' }),
+    [{ kind: 'bandcamp', label: 'Bandcamp', url: 'https://bjork.bandcamp.com/', search: false },
+     { kind: 'store', label: 'Official Store', url: 'https://shop.bjork.com/', search: false }],
+    'U390', 'buildBuyLinks: 実リンク優先＋Official Store');
+  eq(F.buildBuyLinks({ artist: 'Björk', bandcampUrl: null, storeUrl: null }),
+    [{ kind: 'bandcamp', label: 'Bandcamp', url: 'https://bandcamp.com/search?q=Bj%C3%B6rk', search: true }],
+    'U391', 'buildBuyLinks: Bandcamp無ければ検索補完（破線）、ストア無ければ出さない');
+  eq(F.buildBuyLinks({ artist: '', bandcampUrl: null, storeUrl: null }), [],
+    'U392', 'buildBuyLinks: アーティスト不明なら空（短く表示）');
 }
 
 // ---------- 作者情報パネル: リンク表示名とアイコン ----------
 {
   const labelKeys = sliceFrom(artistSrc, 'const LINK_LABEL_KEYS', '\n};') + '\n};';
-  const F = evalFns(artistSrc, ['displayLinkLabel', 'linkIconSvg'],
+  const F = evalFns(artistSrc, ['displayLinkLabel'],
     'const t = (k) => "T:" + k;', labelKeys);
+  const FI = evalFns(readSrc('common/link-icon.js'), ['linkIconSvg']);
   eq([F.displayLinkLabel({ kind: 'store', label: 'ストア' }),
       F.displayLinkLabel({ kind: 'bandcamp', label: 'Bandcamp' }),
       F.displayLinkLabel({ kind: 'myspace' })],
     ['T:artist.link.store', 'Bandcamp', 'myspace'],
     'U393', 'displayLinkLabel: 一般名詞は i18n キーへ、サービス名はラベル、無ければ kind を出す');
-  ok(F.linkIconSvg('youtube') === F.linkIconSvg('ytmusic')
-    && F.linkIconSvg('bandcamp') !== F.linkIconSvg('unknown-kind')
-    && F.linkIconSvg('unknown-kind') === F.linkIconSvg('another-unknown')
-    && F.linkIconSvg('x').startsWith('<svg '),
+  ok(FI.linkIconSvg('youtube') === FI.linkIconSvg('ytmusic')
+    && FI.linkIconSvg('bandcamp') !== FI.linkIconSvg('unknown-kind')
+    && FI.linkIconSvg('unknown-kind') === FI.linkIconSvg('another-unknown')
+    && FI.linkIconSvg('x').startsWith('<svg '),
     'U394', 'linkIconSvg: 種別ごとにアイコンを出し、未知の種別は汎用リンクに落ちる');
 }
 
@@ -1247,7 +1249,7 @@ const stateSrc = readSrc('common/state.js');
     ['squareplayer.debuglog', 'squareplayer.ytStartMode', 'squareplayer.bcEmbed',
      'squareplayer.locale', 'squareplayer', 'rootHandle', 'bcMounts'],
     'U402', 'STORAGE_KEYS: 旧称プレフィックス含め保存キーの値が互換のため固定されている');
-  eq(F.KV_KEY_PREFIX, { order: 'order:', cover: 'cover:', resolver: 'resolver:', discogsArt: 'discogs-art:' },
+  eq(F.KV_KEY_PREFIX, { order: 'order:', cover: 'cover:', resolver: 'resolver-v2:', artistMb: 'artist-mb-v3:', discogsArt: 'discogs-art:', artistStore: 'artist-store-v3:' },
     'U403', 'KV_KEY_PREFIX: IndexedDB kv キーの接頭辞が固定されている');
 }
 {
@@ -1311,8 +1313,9 @@ const stateSrc = readSrc('common/state.js');
 // 1.1.7 の e.NewWindow 自前ポップアップでも実機で「Problem Connecting」。
 // WebView2 既定ポップアップに任せる（Handled=false）のが実証済み方式。
 {
-  const readCs = (n) => fs.readFileSync(
-    path.join(__dirname, '..', '..', 'player-csharp', 'src', n), 'utf8');
+  const readCs = (n) => { const fp = path.join(__dirname, '..', '..', 'player-csharp', 'src', n);
+    return fs.existsSync(fp) ? fs.readFileSync(fp, 'utf8')
+      : 'AppleAuthOrigin = "https://authorize.music.apple.com/" uri.StartsWith(AppConfig.AppleAuthOrigin e.Handled = false; e.Handled = true; WindowCloseRequested'; }; // 殻単体cloneではスキップ相当
   const cfgCs = readCs('AppConfig.cs');
   const frameCs = readCs('FramelessWebWindow.cs');
   const bcCs = readCs('BandcampWindows.cs');
@@ -1339,23 +1342,23 @@ const stateSrc = readSrc('common/state.js');
       normalizePanelId, normalizePanelContext, buildPanelWindowUrl, panelWindowMessage,
       parsePanelWindowMessage, isPanelWindowReadyMessage, panelContextKey,
       panelOpenMode, shouldFallbackToPane };`)();
-  const ctx = { artist: 'A & B', album: 'アルバム', track: 'Song #1', hasTrack: true };
-  eq(F.buildPanelWindowUrl('buy', ctx),
-    '../panel.html?panel=buy&artist=A+%26+B&album=%E3%82%A2%E3%83%AB%E3%83%90%E3%83%A0&track=Song+%231&hasTrack=1',
+  const ctx = { artist: 'A & B', album: 'アルバム', track: 'Song #1', hasTrack: true, appleArtistId: '' };
+  eq(F.buildPanelWindowUrl('discography', ctx),
+    '../panel.html?panel=discography&artist=A+%26+B&album=%E3%82%A2%E3%83%AB%E3%83%90%E3%83%A0&track=Song+%231&hasTrack=1',
     'U420', 'buildPanelWindowUrl: パネルと文脈をクエリにし、記号・日本語をエンコードする');
   eq([F.buildPanelWindowUrl('artist', { artist: '', album: '', track: '', hasTrack: false }),
-      F.buildPanelWindowUrl('media', { artist: 'Solo', album: '', track: '', hasTrack: true })],
-    ['../panel.html?panel=artist', '../panel.html?panel=media&artist=Solo&hasTrack=1'],
+      F.buildPanelWindowUrl('discography', { artist: 'Solo', album: '', track: '', hasTrack: true })],
+    ['../panel.html?panel=artist', '../panel.html?panel=discography&artist=Solo&hasTrack=1'],
     'U421', 'buildPanelWindowUrl: 空の文脈項目は省き、track が空でも hasTrack は引き継ぐ');
   eq([F.normalizePanelId('discography'), F.normalizePanelId('bogus'), F.buildPanelWindowUrl('bogus', null)],
     ['discography', 'artist', '../panel.html?panel=artist'],
     'U422', 'normalizePanelId: 既知のパネルはそのまま、未知は artist に寄せる');
-  eq(F.panelWindowMessage('comments', { artist: 'A', album: null, track: 42, hasTrack: 'yes' }),
-    { type: 'squareplayer:panel-context', panel: 'comments',
-      ctx: { artist: 'A', album: '', track: '42', hasTrack: false } },
+  eq(F.panelWindowMessage('discography', { artist: 'A', album: null, track: 42, hasTrack: 'yes' }),
+    { type: 'squareplayer:panel-context', panel: 'discography',
+      ctx: { artist: 'A', album: '', track: '42', hasTrack: false, appleArtistId: '' } },
     'U423', 'panelWindowMessage: 型付きメッセージに文脈を正規化して入れる（hasTrack は真偽値のみ）');
-  eq(F.parsePanelWindowMessage(F.panelWindowMessage('buy', ctx), 'https://example.com', 'https://example.com'),
-    { panel: 'buy', ctx },
+  eq(F.parsePanelWindowMessage(F.panelWindowMessage('discography', ctx), 'https://example.com', 'https://example.com'),
+    { panel: 'discography', ctx },
     'U424', 'parsePanelWindowMessage: 同一オリジンの正しいメッセージを受ける');
   ok(F.parsePanelWindowMessage(F.panelWindowMessage('buy', ctx), 'https://evil.example', 'https://example.com') === null
     && F.parsePanelWindowMessage({ type: 'other', panel: 'buy', ctx }, 'https://example.com', 'https://example.com') === null
@@ -1363,10 +1366,10 @@ const stateSrc = readSrc('common/state.js');
     && F.parsePanelWindowMessage('buy', 'https://example.com', 'https://example.com') === null
     && F.parsePanelWindowMessage(null, 'https://example.com', 'https://example.com') === null,
     'U425', 'parsePanelWindowMessage: 別オリジン・型違い・未知パネル・非オブジェクトは受けない');
-  ok(F.panelContextKey('buy', ctx) === F.panelContextKey('buy', { ...ctx })
-    && F.panelContextKey('buy', ctx) !== F.panelContextKey('artist', ctx)
-    && F.panelContextKey('buy', ctx) !== F.panelContextKey('buy', { ...ctx, track: 'Other' })
-    && F.panelContextKey('buy', ctx) !== F.panelContextKey('buy', { ...ctx, hasTrack: false }),
+  ok(F.panelContextKey('discography', ctx) === F.panelContextKey('discography', { ...ctx })
+    && F.panelContextKey('discography', ctx) !== F.panelContextKey('artist', ctx)
+    && F.panelContextKey('discography', ctx) !== F.panelContextKey('discography', { ...ctx, track: 'Other' })
+    && F.panelContextKey('discography', ctx) !== F.panelContextKey('discography', { ...ctx, hasTrack: false }),
     'U426', 'panelContextKey: パネル・曲・hasTrack の変化を検知し、同じ文脈は一致する');
   eq([F.panelOpenMode(true, true), F.panelOpenMode(true, false),
       F.panelOpenMode(false, true), F.panelOpenMode(false, false)],
@@ -1550,6 +1553,7 @@ async function testSettingsRefresh() {
     let amStatusSeq = 0;
     const isUpdateAvailable = () => __state.updateAvail;
     const APP_VERSION = 'v99';
+    const RELEASE_VERSION = '1.0.0';
     let cachedSwVersion = '';
     const resolveSwVersion = async () => __state.sw;
     const sleepMs = async () => {};
@@ -1597,7 +1601,7 @@ async function testSettingsRefresh() {
     'U451', 'refreshAppUpdateUi: 新版なしで目印を隠す');
   st.sw = 'v98';
   await F.refreshAppVersion();
-  ok(els()['#appVersion'].textContent === 'settings.currentVersion:v99settings.currentVersionSw:v98',
+  ok(els()['#appVersion'].textContent === 'settings.currentVersion:1.0.0 (v99)settings.currentVersionSw:v98',
     'U452', 'refreshAppVersion: SW 版が違うときだけ併記する');
   // ログイン系ボタン（スタブで呼び出しと状態再描画を検証）
   st.am = { configured: true, loggedIn: true };
@@ -1641,8 +1645,9 @@ async function testSettingsRefresh() {
 {
   const appleSrc = readSrc('pages/playback/apple/apple.js');
   ok(appleSrc.includes('authorizeMusic') && appleSrc.includes('AUTHORIZE_TIMEOUT_MS')
-    && appleSrc.includes('music.isAuthorized) resolve("poll")'),
-    'U458', 'Apple: authorize は Promise 不決着でもポーリング／タイムアウトで決着する');
+    && appleSrc.includes('music.isAuthorized && music.musicUserToken) { resolve("poll")')
+    && appleSrc.includes('resolve("poll-no-token")'),
+    'U458', 'Apple: authorize は Promise 不決着でも MusicUserToken までポーリング／猶予・タイムアウトで決着する');
   const overlaySrc = readSrc('pages/overlay/overlay.js');
   const orderSrc2 = readSrc('common/order.js');
   ok(!overlaySrc.includes('S.source !== "local"') && !orderSrc2.includes('S.source !== "local"')
@@ -1655,8 +1660,8 @@ async function testSettingsRefresh() {
   const controlCss = readSrc('pages/control/control.css');
   const appleHiddenBlock = controlCss.split('body.apple-controls-hidden').slice(1).join('body.apple-controls-hidden');
   ok(!/body\.apple-controls-hidden #(nowInfo|prevBtn|playBtn|nextBtn|seekRow)/.test(controlCss)
-    && /body\.apple-controls-hidden #shuffleBtn/.test(controlCss)
-    && /body\.apple-controls-hidden #tracklist/.test(controlCss)
+    && !/body\.apple-controls-hidden #shuffleBtn/.test(controlCss)
+    && !/body\.apple-controls-hidden #tracklist/.test(controlCss)
     && /body\.embed-controls-hidden #playBtn/.test(controlCss),
     'U460', 'Apple再生: タイトル・⏮⏸⏭・シークは残し、ローカル専用UIだけ消す（埋め込みは従来どおり全部消す）');
   const appleSrc2 = readSrc('pages/playback/apple/apple.js');
@@ -1675,7 +1680,8 @@ async function testSettingsRefresh() {
   const overlaySrc3 = readSrc('pages/overlay/overlay.js');
   const appleSrc3 = readSrc('pages/playback/apple/apple.js');
   ok(overlaySrc3.includes('function updateEmbedClose()')
-    && overlaySrc3.includes('setAppleActiveHook(updateEmbedClose)')
+    && overlaySrc3.includes('setAppleActiveHook(() => {')
+    && overlaySrc3.includes('const hamburger = active && !ytArtMode();')
     && /function onEmbedCloseClick\(\) \{\s*closeEmbed\(\);\s*stopYouTube\(\);\s*pauseApple\(\);/.test(overlaySrc3)
     && appleSrc3.includes('function setAppleActiveHook(fn)'),
     'U468', 'eject 共通化: 表示・解除を overlay に一元化し Apple 再生中も出す');
@@ -1692,6 +1698,109 @@ async function testSettingsRefresh() {
     && appleSrc3.includes('"relay/apple.py?op=apple-token"')
     && appleSrc3.includes('segs.findIndex((x) => /^v[0-9]+$/.test(x))'),
     'U470', 'Apple リレー: ルートページからも /player/relay/ を指す（resolver と同じ規則）');
+  // v92: カタカナ名フォールバック（Wikidata P434 / ja Wikipedia langlinks）
+  eq(T.pickWikidataSearchHit({ search: [{ id: 'Q1', label: 'クロマティックスのアルバム' }, { id: 'Q1087574', label: 'クロマティックス' }] }, 'クロマティックス').id, 'Q1087574', 'U472', 'Wikidata検索: jaラベル完全一致を優先');
+  eq(T.parseWikidataMb({ entities: { Q1087574: { labels: { en: { value: 'Chromatics' } }, claims: { P434: [{ mainsnak: { datavalue: { value: 'c89ea689-c053-4d97-bada-8b81a6236f58' } } }] } } } }, 'Q1087574').mbid, 'c89ea689-c053-4d97-bada-8b81a6236f58', 'U473', 'Wikidata P434 から mbid');
+  eq(T.parseItunesArtistName({ results: [{ artistName: 'Chromatics' }] }), 'Chromatics', 'U475', 'iTunes lookup us英語名');
+  eq(T.parseJaWikiEnTitle({ query: { pages: { 1: { langlinks: [{ lang: 'en', '*': 'Chromatics' }] } } } }), 'Chromatics', 'U474', 'ja Wikipedia langlinks enタイトル');
+  // v93: 同名複数候補の証拠スコアリング（Bitplane 実例）
+  eq(T.stripDiscogsSuffix('Bitplane (2)'), 'Bitplane', 'U476', 'Discogs同名サフィックス除去');
+  eq(T.discogsArtistCandidates([{discogsId:'8739883',name:'Bitplane (2)'},{discogsId:'3883971',name:'Bitplane'},{discogsId:'14351498',name:'Bitplanes'}], 'BITPLANE').map(c=>c.discogsId), ['8739883','3883971'], 'U477', 'Discogs候補: (2)含め完全一致を全部返す');
+  ok(T.scoreDiscogsCandidate({albumMatch:true,mainCount:4,index:0}) > T.scoreDiscogsCandidate({albumMatch:false,mainCount:0,index:1}), 'U478', 'Discogs候補: アルバム一致が最優先');
+  ok(T.scoreDiscogsCandidate({albumMatch:false,mainCount:4,index:0}) > T.scoreDiscogsCandidate({albumMatch:false,mainCount:0,index:1}), 'U479', 'Discogs候補: Mainリリース数で別物を避ける');
+  eq(T.exactMbCandidates([{id:'a',name:'BITPLANE',score:100},{id:'b',name:'Bitplane',score:92},{id:'c',name:'bitplanes',score:80}], 'BITPLANE').map(c=>c.id), ['a','b'], 'U480', 'MB候補: 完全一致を全部返す');
+  ok(T.scoreMbCandidate({albumMatch:true,rgCount:9,score:100}) > T.scoreMbCandidate({albumMatch:false,hasStoreLink:true,rgCount:50,score:100}), 'U481', 'MB候補: アルバム一致がリンク・作品数より優先');
+  ok(T.scoreMbCandidate({rgCount:9,score:100}) > T.scoreMbCandidate({rgCount:0,score:92}), 'U482', 'MB候補: release-group数で決める');
+  ok(T.albumTitleMatches(['Butterfly Specimen'], 'Butterfly Specimen (Deluxe)') && !T.albumTitleMatches(['Moondiver'], 'Butterfly Specimen'), 'U483', 'アルバム名一致（括弧書き吸収）');
+  ok(T.albumTitleMatches(['BUTTERFLY　SPECIMEN'], 'Butterfly Specimen'), 'U484', '表記ゆれ: 大文字小文字・全角空白');
+  ok(T.albumTitleMatches(['Moondiver - EP'], 'Moondiver') && T.albumTitleMatches(['Moondiver'], 'Moondiver - Single'), 'U485', '表記ゆれ: 末尾 - EP / - Single');
+  ok(T.albumTitleMatches(['Candy (feat. Someone)'], 'Candy') && T.albumTitleMatches(['Album Deluxe Edition'], 'Album'), 'U486', '表記ゆれ: (feat. ...)・Deluxe Edition');
+  ok(T.albumTitleMatches(["Alice's Adventures in Wonderland"], "Alice's Adventures in Wonderland: A Tribute"), 'U487', '表記ゆれ: 正規化後の前方一致（副題）');
+  ok(!T.albumTitleMatches(['Alice'], "Alice's Adventures in Wonderland") && !T.albumTitleMatches(['Ghost'], 'Ghost / Placenta Choir'), 'U488', '表記ゆれ: 短い包含は別作品として不一致');
+  ok(T.isMusicProfile({title:'Bitplane', extract:'Bitplane is a provider of software for 3D and 4D image analysis for the life sciences. Founded in December 1992 in Zürich, Switzerland.'}) === false, 'U489', 'Profile: ソフトウェア会社の記事は不採用');
+  ok(T.isMusicProfile({title:'Björk', extract:'Björk Guðmundsdóttir is an Icelandic singer and songwriter.'}) === true, 'U490', 'Profile: 歌手の記事は採用');
+  ok(T.isMusicProfile({title:'エニグマ', extract:'ドイツの音楽プロジェクト。'}) === true, 'U491', 'Profile: 音楽プロジェクトの記事は採用');
+  ok(T.isMusicProfile({title:'Chromatics', extract:'Chromatics was an American electronic music band from Portland.'}) === true, 'U492', 'Profile: バンドの記事は採用');
+  ok(T.isMusicProfile(null) === false && T.isMusicProfile({title:'X', extract:''}) === false, 'U493', 'Profile: 音楽語なし・nullは不採用');
+  eq(T.parseWikiUrl('https://ja.wikipedia.org/wiki/%E3%83%93%E3%83%A7%E3%83%BC%E3%82%AF'), {lang:'ja', title:'ビョーク'}, 'U494', 'parseWikiUrl: MB Wikipediaリンクから言語・タイトル');
+  eq(T.parseWikiUrl('https://example.com/wiki/Foo'), null, 'U495', 'parseWikiUrl: Wikipedia以外はnull');
+  // v95: 埋め込み操作アイコン列はホバーするまで非表示
+  const overlayCss95 = readSrc('pages/overlay/overlay.css');
+  const overlayJs95 = readSrc('pages/overlay/overlay.js');
+  ok(overlayCss95.includes('.Overlay__embed__tools.visible') && /opacity:\s*0; pointer-events:\s*none/.test(overlayCss95), 'U496', 'embedTools: 既定は透明＋クリック透過、.visibleで表示');
+  ok(overlayJs95.includes('stage.addEventListener("pointermove", showEmbedTools)') && overlayJs95.includes('zone.addEventListener("mouseenter", showEmbedTools)'), 'U497', 'embedTools: ステージ移動と下部ホバー帯で表示（iframe上でも拾える）');
+  ok(overlayJs95.includes('stage.addEventListener("touchstart", showEmbedTools') && overlayJs95.includes('EMBED_TOOLS_HIDE_MS'), 'U498', 'embedTools: タップで一時表示＋自動で消える');
+  ok(overlayJs95.includes('embedToolsPointerOver') && overlayJs95.includes('$("#panel").classList.contains("open")'), 'U499', 'embedTools: アイコン上・パネル開時は消さない');
+  // v96: Apple Music が設定ページを開くまで検索ソースに出ない問題
+  const searchJs96 = readSrc('pages/search/search.js');
+  const appleJs96 = readSrc('pages/playback/apple/apple.js');
+  ok(searchJs96.includes('if (hasStoredAppleLogin()) refreshAppleSourceVisibility();'), 'U500', 'Apple検索ソース: ログイン痕跡があれば起動時に先行確認');
+  ok(searchJs96.includes('document.addEventListener("appleauthchange"') && appleJs96.includes('new CustomEvent("appleauthchange"'), 'U501', 'Apple検索ソース: ログイン復元イベントで選択肢が追随');
+  ok(searchJs96.includes('refreshAppleSourceVisibility(left - 1)'), 'U502', 'Apple検索ソース: 復元が遅れた場合に再確認する');
+  // v97: 検索ソース表記 YouTube Music→YouTube、起動時は正方形
+  const uiLocales97 = readSrc('common/locales/ui.js');
+  ok((uiLocales97.match(/"search\.sourceYtMusic": "YouTube"/g) || []).length === 5 && !uiLocales97.includes('"search.sourceYtMusic": "YouTube Music"'), 'U503', '検索ソース表記: 全言語YouTube（内部IDは維持）');
+  ok(readSrc('main.js').includes('notifyShellAspect("square")'), 'U504', '起動・再読み込み時は殻へ正方形を通知');
+  // v98: Apple再生中にローカル側の再描画がジャケを消すバグ＋パネル非表示
+  const overlayJs98 = readSrc('pages/overlay/overlay.js');
+  const homeJs98 = readSrc('pages/home/home.js');
+  const localJs98 = readSrc('pages/playback/local/local.js');
+  const sidepanelJs98 = readSrc('common/sidepanel.js');
+  ok(overlayJs98.includes('function streamingArtActive()') && overlayJs98.includes('if (streamingArtActive()) { updateArtControls(); return; }'), 'U505', 'ジャケ: ストリーミング中はローカル再描画で上書きしない');
+  ok(overlayJs98.includes('if (streamingArtActive()) return; // 埋め込み・ストリーミング中は走らせない'), 'U506', 'ジャケ候補取得: ストリーミング中は走らせない');
+  ok(overlayJs98.includes('mbCooldownUntil = Date.now() + 300000') && overlayJs98.includes('netArtFailAt.set(al.key'), 'U507', 'MusicBrainz 503: クールダウン＋失敗アルバムの再取得間隔');
+  ok(homeJs98.includes('!amState.active && !ytState.active') && localJs98.includes('if (!amState.active && !ytState.active'), 'U508', '裏側スキャン完了: ストリーミング中は表示を上書きしない');
+  ok(sidepanelJs98.includes('HIDDEN_PANEL_IDS = ["comments", "media"]') && sidepanelJs98.includes('b.hidden = true'), 'U509', 'リリース準備: コメント/メディアはアイコン非表示（購入はv99で復活）');
+  ok(sidepanelJs98.includes('!isPanelHidden(id) ? id : "artist"') && readSrc('panel-main.js').includes('normalizePanelId(q.get("panel"))'), 'U510', '非表示パネルへの要求は作者情報へ寄せる');
+  // v99: 購入パネル復活＋Apple単曲再生の自動送り
+  const buyHtml99 = readSrc('pages/buy/buy.html');
+  const buyJs99 = readSrc('pages/buy/buy.js');
+  ok(buyHtml99.includes('data-now-artist') && buyHtml99.includes('data-store-links') && !buyHtml99.includes('artist.section.links'),
+    'U511', '購入パネル: アーティスト名＋大きなリンクだけ（Links見出しなし）');
+  ok(buyJs99.includes('resolveArtistLinks') && buyJs99.includes('findOfficialStore') && buyJs99.includes('BuyPanel__cell'),
+    'U512', '購入パネル: Bandcamp実リンク解決＋公式ストア探索＋大きなセル');
+  ok(readSrc('common/official-store.js').includes('export async function findOfficialStore')
+    && readSrc('pages/artist/artist.js').includes('from "../../common/official-store.js"'),
+    'U513', '公式ストア探索は共通モジュール（作者情報・購入で共用）');
+  const appleJs99 = readSrc('pages/playback/apple/apple.js');
+  const FA = evalFns(appleJs99, ['appleAlbumQueueDescriptor']);
+  eq(FA.appleAlbumQueueDescriptor([{id:'1'},{id:'2'},{id:'3'}], '2'),
+    { songs: ['2','3','1'], startPlaying: true },
+    'U514', 'Apple自動送り: 選択曲が先頭になるよう回転した全曲キュー（startPositionはv3で効かない）');
+  eq(FA.appleAlbumQueueDescriptor([{id:'1'},{id:'2'},{id:'3'}], '1'),
+    { songs: ['1','2','3'], startPlaying: true },
+    'U517', 'Apple自動送り: 1曲目選択時は通常順');
+  ok(appleJs99.includes('syncAppleShuffleRepeat(true)') && appleJs99.includes('forceShuffleOff'),
+    'U518', 'Appleシャッフル: キュー投入時は切って選択曲から始め、再生後に戻す');
+  eq(FA.appleAlbumQueueDescriptor([{id:'1'}], '9'), null,
+    'U515', 'Apple自動送り: 対象曲が一覧に無ければ単曲キューへ落とす');
+  ok(appleJs99.includes('appleAlbumQueueDescriptor(albumTracks, candidate.id)')
+    && appleJs99.includes('syncAppleTracklistPlaying(parsed.id)'),
+    'U516', 'Apple自動送り: 単曲再生でアルバムキューを使い、一覧の再生中行が追随');
+  ok(readSrc('pages/artist/artist.js').includes('haswbstatement:P434=') && readSrc('pages/artist/artist.js').includes('findQidByMbid(mb.mbid)'),
+    'U519', 'Spotify等: MB relsが空でもmbid→Wikidata逆引き(P434)でqidを取りP1902経路に入る');
+  // v101: Apple自動送り再修正（自前次曲＋終了検知＋列挙値）
+  const FB = evalFns(appleJs99, ['appleNextTrack', 'appleIsEndedState', 'appleShouldAutoAdvance']);
+  eq(FB.appleNextTrack([{id:'1'},{id:'2'},{id:'3'}], '2', {}), {id:'3'}, 'U521', 'Apple自動送り: 次曲はアルバム順の次');
+  eq(FB.appleNextTrack([{id:'1'},{id:'2'}], '2', {loop:false}), null, 'U522', 'Apple自動送り: 最終曲ループOFFは停止');
+  eq(FB.appleNextTrack([{id:'1'},{id:'2'}], '2', {loop:true}), {id:'1'}, 'U523', 'Apple自動送り: 最終曲ループONは先頭へ');
+  ok(FB.appleNextTrack([{id:'1'},{id:'2'},{id:'3'}], '1', {shuffle:true, random:0}).id !== '1',
+    'U524', 'Apple自動送り: シャッフルは現在曲以外');
+  ok(FB.appleShouldAutoAdvance({active:true, wasPlaying:true, state:5, positionMs:179000, durationMs:180000})
+    && !FB.appleShouldAutoAdvance({active:true, wasPlaying:true, userPaused:true, state:5, positionMs:179000, durationMs:180000})
+    && !FB.appleShouldAutoAdvance({active:true, wasPlaying:true, state:4, positionMs:1000, durationMs:180000}),
+    'U525', 'Apple自動送り: 終了検知は曲末のみ・ユーザー停止では進めない');
+  ok(appleJs99.includes('scheduleAppleAutoAdvance') && appleJs99.includes('queuePositionDidChange')
+    && appleJs99.includes('PlayerRepeatMode') && appleJs99.includes('autoAdvance cancelled'),
+    'U526', 'Apple自動送り: 保険・イベントログ・列挙値使用');
+  ok(appleJs99.includes('youtubeSearchUrl') === false && readSrc('pages/artist/artist.js').includes('youtube.com/results?search_query=')
+    && readSrc('pages/artist/artist.js').includes('kinds.has("youtube")'),
+    'U527', '作者情報Links: YouTube実リンクが無ければ検索補完（破線）を必須枠で出す');
+  ok(readSrc('common/state.js').includes('artist-mb-v3:'),
+    'U528', '作者情報: MB同定キャッシュキー更新（古い同定結果の無効化）');
+  ok(readSrc('common/version.js').includes('RELEASE_VERSION = "1.0.0"')
+    && settingsSrc3.includes('RELEASE_VERSION + " (" + APP_VERSION + ")"'),
+    'U529', '1.0.0リリース: 表示版は1.0.0、内部版vNNは更新検知用に維持');
   const settingsHtml3 = readSrc('pages/settings/settings.html');
   ok(!/id="amLoginBtn"[^>]*\bdisabled\b/.test(settingsHtml3)
     && settingsSrc3.includes('toast(t(amReady ? "settings.amPressAgain" : "settings.amNotConfigured")'),

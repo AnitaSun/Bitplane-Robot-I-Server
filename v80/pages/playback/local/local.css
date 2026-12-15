@@ -1,0 +1,6 @@
+/* Bitplane Robot I — Your Computer再生ページ（曲リスト）
+   行の基本形は検索結果行と共通のため control.css 側にも残る */
+.Control__tracklist__box { padding: var(--space-s) var(--space-none) var(--space-xl); }
+.Control__tracklist__row.playing { background: var(--color-row-playing); }
+.Control__tracklist__no { width: var(--space-6xl); color: var(--color-text-faint); font-size: var(--font-size-2); text-align: right; flex: none; }
+.Control__tracklist__eq { color: var(--color-progress); font-size: var(--font-size-2); flex: none; }

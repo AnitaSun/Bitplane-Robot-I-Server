@@ -1,0 +1,2 @@
+/* Bitplane Robot I — Bandcamp再生ページ（埋め込みフレーム） */
+.Overlay__embed__frame { position: absolute; inset: var(--space-none); width: 100%; height: 100%; border: 0; background: var(--color-embed-bg); }

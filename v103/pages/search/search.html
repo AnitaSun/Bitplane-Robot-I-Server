@@ -1,0 +1,14 @@
+<!-- app-version: v103 -->
+<div id="searchPane" class="Search__pane__box" hidden>
+        <div class="Search__bar__row">
+          <button id="searchBack" class="Search__back__button" data-i18n="common.back">Back &gt;</button>
+          <select id="searchSrc" class="Search__source__select">
+            <option value="apple" hidden data-i18n="search.sourceApple">Apple Music</option>
+            <option value="ytmusic" data-i18n="search.sourceYtMusic">YouTube</option>
+            <option value="bandcamp" data-i18n="search.sourceBandcamp">Bandcamp</option>
+            <option value="local" selected data-i18n="search.sourceLocal">Your Computer</option>
+          </select>
+          <input type="text" id="searchInput" class="Search__input__field" placeholder="曲名・アーティストで検索" data-i18n-placeholder="search.placeholderLocal">
+        </div>
+        <div id="searchResults" class="Search__results__box"></div>
+      </div>

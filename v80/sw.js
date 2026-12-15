@@ -1,0 +1,136 @@
+const CACHE = "square-player-v80";
+/* ASSET_MANIFEST:BEGIN （tools/gen-sw-manifest.js が生成。手で編集しない） */
+const ASSET_HASHES = {
+  "./": "342891ca4761eb2ddddac5e405b4877112314c4fb84f906b5f3c8a7f2852acb3",
+  "./index.html": "342891ca4761eb2ddddac5e405b4877112314c4fb84f906b5f3c8a7f2852acb3",
+  "./panel.html": "2e21aefba46a10d20611d8f3b0f3a528c70eb95f2af8bc503483f72b3abed9a9",
+  "./manifest.webmanifest": "4a078ec1c6d18c7811d3e58baf9c40df5c0c0d3ecc06c3bb133eb528827118c1",
+  "./about.html": "dc1e5570e02547a14efa19979493f61d8499a19d9b14cb3082f72b966105a432",
+  "./common/common.css": "ec548b5ba4b9f961e87d0ebc2cd9a2f720e3c679c2f51488cf9d1ed2b26349fd",
+  "./pages/home/home.css": "340948e3b5eae04d7d06e3f8a7ccc2331d0d147d50ca8b281b7513ea33df0d8e",
+  "./pages/playback/local/local.css": "de1d5b88ce594876d2216e62c25e08d53d9a588715e325e9fcab66fc2c4cda3a",
+  "./pages/playback/youtube/youtube.css": "b0ca4aa6945f7efa61a6edcdb6fb393c44a58d33cbe05167f68727982ab6afdc",
+  "./pages/playback/bandcamp/bandcamp.css": "a651b1acc9cf746d3b5bcba6b39e37c7d494c0442fc1f222d00af5864b0a85c6",
+  "./pages/playback/apple/apple.css": "78d69053b1cd45d2be1a8f5bd863a4f1fcb0b3f5c161f85c52b8ae02b6d2a862",
+  "./pages/overlay/overlay.css": "bef842a43f61808ba055bc0cb016205c9fafe22b81672cc28bfb4b47daa5a325",
+  "./pages/control/control.css": "c983d97f7bdac5d84a744e6505f2271112d5a39d74ca29827c0bbae93ba78e3e",
+  "./pages/search/search.css": "f7e754788d882810ee541fb9d95a6366972488afff86a490dc4e80df23a87328",
+  "./pages/settings/settings.css": "f05dfd523f0417059908c5296ac63318562691628cd6885e72e3c9fd19f0dab1",
+  "./common/sidepanel.css": "f5cc866b23f03dc3ba1e3d1798952ae71a8ace00e89c5db85166aab60e16deaf",
+  "./pages/buy/buy.css": "e9ced8ad906e7713f9aa3fba4e7188b37f1d97b39a99a1d621aa34063ebd04a3",
+  "./pages/artist/artist.css": "15b0ea11db81fca4945210b817f7bff55707a36a13671833394f3b0d245d9495",
+  "./pages/comments/comments.css": "1b69cbf9b2a0584217dd662283908e2d596fb78bec6967a59b0d341b551a8139",
+  "./pages/media/media.css": "2f8c909bf84e316c40aa86eab65b5e50a908caf55a91d0a3218c86d412ff41c9",
+  "./pages/discography/discography.css": "af1058240f7d33e8f1973a44955525dda7a763c9feb58ea58967dbce82041621",
+  "./main.js": "42a6c3370f52b4a361234fc46598b1fc00cba0c76e3b270a254291a6fbc6b216",
+  "./panel-main.js": "75122a289988a5fd61cbd44f58d1145c4ed882ad18d24a9858e0679e08353597",
+  "./common/state.js": "f041122960da7198a28c4faf734b7a174997cff3004d72f327b4696d595b57b5",
+  "./common/util.js": "7e09c8619063d0a7b4c6d59c06261f9b14691a45e84cb59b8cd5abf4488f3b76",
+  "./common/debuglog.js": "67bab53ca230b7d6d34bb761bc5b52bf59ab6093c5379a789a0512ae8f14e13e",
+  "./common/db.js": "dc6dfd05858b85e2a04c136ff9ae70eee6bea6f785eca713e7b898b40f4c7585",
+  "./common/order.js": "9e6c1752cb79322a18f4ac9258cf5f72e1b2b1261b9b2ac97bf029336e3d5c34",
+  "./common/id3.js": "eecc4f1ec2e9bb3c58e311d79cbcfe1e2f6248833d9713d9f42d5ae1c85be10b",
+  "./common/sidepanel.js": "6f9f849cc410450edbc4eaa696635af83edab2781a5eaac755a62c8d314e4578",
+  "./common/resolver.js": "7e6678c245b94c7aea89feef6fcbb6fe8ecf7a00f9a272eb508b8401395672e3",
+  "./common/bandcamp-parse.js": "6b98d0a93329dd668457433a42364f33c93f52229234a50af57d4f7fcf53d4c9",
+  "./common/appupdate.js": "6f379e1bda4aac6d9e63d241614d6b66ae1da0e7676a74f107f3a1902daccc55",
+  "./common/version.js": "3d954ea34d17828e15ec1c6ac914d8c51e0933bc998bbf662ce71d4064e767bc",
+  "./common/i18n.js": "996c9b7ef32ea9332bc6e97d5d1dac6ee852f2e1e3cff8dd2eb0e48fd51a9bc8",
+  "./common/locales/ui.js": "61c7f9876809a1af22cfff9200e50f642a7f57fbd37fa78afe6801e26c21669b",
+  "./common/locales/models.js": "50f64554af88e583ef173dcd3499dc770839ab7d65d1d4f56d0c6b36ddfbec18",
+  "./common/locales/panels.js": "b5a0d070cdf782ac775e4cbe4c67369cebaacb7c0d5f2bb7b4e54762b76e74af",
+  "./pages/home/home.html": "c787e448a3dcacfdb65195889b8a13d7d335604cd8c31666a37a46fc5d4254b5",
+  "./pages/home/home.js": "29249844c4bcd53faa91f8090216a2659c7d811c43e3f4e3db7e2d3be53776d7",
+  "./pages/playback/local/local.html": "d737ed2b127924d01abec87659e8d3de6913b704feb970ccdebfa3a7bf234f26",
+  "./pages/playback/local/local.js": "05c158673be5639111e0705fdd458e2a3e3d6d4a3910e20bfde282e0c75fa287",
+  "./pages/playback/youtube/youtube.html": "425d15204ab2d9305764542cfe79f9434426cf679444cb91a294e2f5078f4fc2",
+  "./pages/playback/youtube/youtube.js": "e2633ea4116e293abe78463bb1c92a49bc99efc879dc26821d2cf15ae559742b",
+  "./pages/playback/bandcamp/bandcamp.html": "61c35f5e59259dd55c899a9d15ff867d547dac6b271bb4170176879f02d6f883",
+  "./pages/playback/bandcamp/bandcamp.js": "aedb22b1cd71de6f87a5d9d2a8b09183c8c6ae55f748ad01c5afa8cb7eb1ac11",
+  "./pages/playback/apple/apple.html": "974f02c64073a81eeb4618136d25337b03f8ce83b92aca315151f34b57c490d9",
+  "./pages/playback/apple/apple.js": "158276a651c71a971e1717087c5461eb3ce9f2eddceae6d90c39d0b4193e027f",
+  "./pages/overlay/overlay.html": "8b990b71f7d5780468eef5893ac2a00d914d1aac68458d4f2201c70f8ea2f69e",
+  "./pages/overlay/overlay.js": "445f4730ce17b57252ef8b0c6030d08de9cdb37015d5fa3999badb49a54c32e8",
+  "./pages/control/control.html": "d0ebbaa27549662fad10cd4a82bf177bb554147a166ab6be2eb677b3f9a9366a",
+  "./pages/control/control.js": "671103c740cd5feb854bea7a15befe4f60ae26da3dee9c169d9ef7b08cd5d6a9",
+  "./pages/search/search.html": "516418dc29051f0f4d05e732d294085e76d7a1ac9f1e6ef195a2f9e7bd1ab143",
+  "./pages/search/search.js": "67be0cf64a3212bdeec0f459c9e7a43b16ad7010738345849eaca3570b942896",
+  "./pages/settings/settings.html": "5139bad6271615c646ddf5f5215f53dd1b4d2b0ce4d18727781de2612a6cef60",
+  "./pages/settings/settings.js": "1cdd80a1663f00c3127eeb9aa9f82f05f80fac7e6a956479d0a236d74ee9ec81",
+  "./pages/buy/buy.html": "c3cf2733136e999571289924ac68396d6d75c0492329be57eb47b8f6d02fa893",
+  "./pages/buy/buy.js": "d2b99e96cd6555ada9313e70b8e161479b4713072128a0f1f350983195ed584f",
+  "./pages/artist/artist.html": "ffa25920370aee0c49521a34f911fa6a02d596c21399bd8271138ad0ca2edc4b",
+  "./pages/artist/artist.js": "6ba83b4b4230086345878c7106d5fb8f4db9ff4b2ebca63fba3d3b0a461159f0",
+  "./pages/comments/comments.html": "d31e844b69f93668c683f8f033fdb575fe9049533b14e327f906fffb59aaa75d",
+  "./pages/comments/comments.js": "56008b7df9ee72f1803be12190cd700c4cedde65a95675c2065ff3749a130cf6",
+  "./pages/media/media.html": "3ff956948b7afe1c6efd9c15c19f6dcabffa1b828480050459bb39405f6afbca",
+  "./pages/media/media.js": "6c0682ee9f2d5ad2fbeea3e386bd542a841bdcad02cf0830834fcc398b02d229",
+  "./pages/discography/discography.html": "eb758e66501d36b74e45aedd8e8caddcca5e05f30e50413a456e750cc2b81d66",
+  "./pages/discography/discography.js": "b80ec869dab1c98f83e1eb1af1fe5fee2840210b0c152e253ebc7889d7a604bc",
+};
+/* ASSET_MANIFEST:END */
+const SHELL = [
+  "./", "./index.html", "./panel.html", "./manifest.webmanifest", "./about.html", 
+  "./common/common.css", "./pages/home/home.css", "./pages/playback/local/local.css", "./pages/playback/youtube/youtube.css", 
+  "./pages/playback/bandcamp/bandcamp.css", "./pages/playback/apple/apple.css", "./pages/overlay/overlay.css", "./pages/control/control.css", 
+  "./pages/search/search.css", "./pages/settings/settings.css", "./common/sidepanel.css", "./pages/buy/buy.css", 
+  "./pages/artist/artist.css", "./pages/comments/comments.css", "./pages/media/media.css", "./pages/discography/discography.css", 
+  "./main.js", "./panel-main.js", "./common/state.js", "./common/util.js", 
+  "./common/debuglog.js", "./common/db.js", "./common/order.js", "./common/id3.js", 
+  "./common/sidepanel.js", "./common/resolver.js", "./common/bandcamp-parse.js", "./common/bandcamp-parse.js", "./common/bandcamp-parse.js", "./common/bandcamp-parse.js", "./common/bandcamp-parse.js", "./common/bandcamp-parse.js", "./common/appupdate.js", "./common/version.js", 
+  "./common/i18n.js", "./common/locales/ui.js", "./common/locales/models.js", "./common/locales/panels.js", 
+  "./pages/home/home.html", "./pages/home/home.js", "./pages/playback/local/local.html", "./pages/playback/local/local.js", 
+  "./pages/playback/youtube/youtube.html", "./pages/playback/youtube/youtube.js", "./pages/playback/bandcamp/bandcamp.html", "./pages/playback/bandcamp/bandcamp.js", 
+  "./pages/playback/apple/apple.html", "./pages/playback/apple/apple.js", "./pages/overlay/overlay.html", "./pages/overlay/overlay.js", 
+  "./pages/control/control.html", "./pages/control/control.js", "./pages/search/search.html", "./pages/search/search.js", 
+  "./pages/settings/settings.html", "./pages/settings/settings.js", "./pages/buy/buy.html", "./pages/buy/buy.js", 
+  "./pages/artist/artist.html", "./pages/artist/artist.js", "./pages/comments/comments.html", "./pages/comments/comments.js", 
+  "./pages/media/media.html", "./pages/media/media.js", "./pages/discography/discography.html", "./pages/discography/discography.js", 
+];
+self.addEventListener("install", (e) => {
+  // プリキャッシュは「検証してから、全部まとめて」入れる（原子的な版切替）。
+  //
+  // 事故の経緯（2026-12-05 実機）: 旧実装は通常の fetch で addAll していたため、
+  // サーバが Cache-Control を送らない環境では Chromium のヒューリスティック・
+  // キャッシュ（鮮度＝ファイル年齢の10%）が「まだ新鮮」と判定した古い応答を、
+  // 新しい版の SW キャッシュにファイルごとにバラバラに焼き込んでしまった。
+  // SW は v37 なのに settings.html は v33 以前、main.js は新版なのに
+  // overlay.js は旧版（export 不一致で初期化ごと失敗）という混在が起き、
+  // 再起動しても直らなかった。
+  //
+  // 対策は2段構え:
+  //  1. 全資産を cache: "reload" で HTTP キャッシュを迂回して取り直す
+  //  2. ASSET_HASHES（版マニフェスト）と SHA-256 を照合し、1つでもズレたら
+  //     キャッシュを捨ててインストール自体を失敗させる。有効化されるのは
+  //     「全資産が単一の版で揃った」場合だけになるため、混在した版が
+  //     ユーザーの画面に届くことは構造的に無くなる（旧版が動き続ける）。
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const items = await Promise.all(SHELL.map(async (u) => {
+        const req = new Request(u, { cache: "reload" });
+        const res = await fetch(req);
+        if (!res.ok) throw new Error("precache fetch failed: " + u + " (HTTP " + res.status + ")");
+        const buf = await res.arrayBuffer();
+        const digest = await crypto.subtle.digest("SHA-256", buf);
+        const hex = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        const expected = ASSET_HASHES[u];
+        if (expected && hex !== expected) throw new Error("precache hash mismatch: " + u);
+        return [req, new Response(buf, { status: res.status, headers: res.headers })];
+      }));
+      for (const [req, res] of items) await cache.put(req, res);
+    } catch (err) {
+      await caches.delete(CACHE);
+      throw err;
+    }
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", (e) => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET" || u.origin !== location.origin) return;
+  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
+});

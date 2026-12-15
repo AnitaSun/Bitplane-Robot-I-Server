@@ -1,0 +1,52 @@
+/* Bitplane Robot I — ディスコグラフィパネル（固有スタイルのみ。共通の枠は common/sidepanel.css） */
+.DiscographyPanel__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2xl);
+  margin-top: var(--space-l);
+}
+.DiscographyPanel__cell {
+  cursor: pointer;
+  border-radius: var(--radius-button);
+  padding: var(--space-s);
+}
+.DiscographyPanel__cell:hover { background: var(--color-row-hover); }
+.DiscographyPanel__art {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--aspect-stage);
+  object-fit: cover;
+  border-radius: var(--radius-icon);
+  background: var(--color-input-bg);
+}
+.DiscographyPanel__artEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-faint);
+  font-size: var(--font-size-1);
+}
+.DiscographyPanel__title {
+  margin-top: var(--space-m);
+  font-size: var(--font-size-2);
+  color: var(--color-text);
+  word-break: break-word;
+}
+.DiscographyPanel__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-xs);
+  font-size: var(--font-size-1);
+  color: var(--color-text-dim);
+}
+.DiscographyPanel__chip {
+  border: var(--border-width) solid var(--color-input-border);
+  border-radius: var(--radius-pill);
+  padding: var(--space-none) var(--space-m);
+  color: var(--color-text-sub);
+  text-decoration: none;
+  font-size: var(--font-size-1);
+}
+a.DiscographyPanel__chip:hover { background: var(--color-row-hover); }
