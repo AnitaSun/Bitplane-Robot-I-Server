@@ -1,0 +1,13 @@
+/* Bitplane Robot I — サイドパネル基盤（ホスト側の共通クローム）
+   各パネルは #panel 内のペインとして #mainPane / #searchPane と表示を切り替える。
+   パネル固有の見た目は pages/<name>/<name>.css が持ち、ここは全パネル共通の
+   ヘッダ（Back＋タイトル）と本文の土台だけを定義する。 */
+.SidePanel__pane__box { padding: var(--space-xl) var(--space-2xl) var(--space-3xl); }
+.SidePanel__head__row { display: flex; align-items: center; gap: var(--space-l); padding-bottom: var(--space-l); border-bottom: var(--border-width) solid var(--color-panel-border); }
+.SidePanel__back__button { background: none; border: 0; color: var(--color-text); font-size: var(--font-size-4); font-weight: 700; cursor: pointer; padding: var(--space-none) var(--space-l) var(--space-none) var(--space-none); }
+.SidePanel__head__title { font-size: var(--font-size-4); font-weight: 700; }
+.SidePanel__body__box { padding-top: var(--space-2xl); }
+.SidePanel__now__box { font-size: var(--font-size-3); line-height: var(--line-height-loose); padding-bottom: var(--space-2xl); }
+.SidePanel__now__title { font-weight: 700; }
+.SidePanel__now__artist { color: var(--color-text-dim); font-size: var(--font-size-2); }
+.SidePanel__note__text { font-size: var(--font-size-2); color: var(--color-text-dim); line-height: var(--line-height-loose); }

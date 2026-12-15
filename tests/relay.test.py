@@ -375,7 +375,8 @@ if _shutil.which("openssl"):
            {"alg": "ES256", "kid": "KEY1234567", "typ": "JWT"},
            "apple JWT: header（alg/kid/typ）")
         eq(_json.loads(_b64url_decode(payload_b64)),
-           {"iss": "TEAM123456", "iat": 1700000000, "exp": 1700003600},
+           {"iss": "TEAM123456", "iat": 1700000000, "exp": 1700003600,
+            "origin": ["https://bitplane.info", "https://example.com"]},
            "apple JWT: payload（iss/iat/exp=1時間）")
         eq(expires_at, 1700003600000, "apple JWT: expiresAt は epoch ms")
         # 署名（r||s 生形式）を DER に直して openssl で検証する

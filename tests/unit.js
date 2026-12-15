@@ -1017,6 +1017,8 @@ const stateSrc = readSrc('common/state.js');
       yt: { active: false, mode: 'video' } };
     const $ = (sel) => __state.els[sel];
     const ytState = __state.yt;
+    const amState = { active: false };
+    __state.am = amState;
     const netArtSaved = new Map();`);
   const st = F.__state;
   ok(F.embedActive() === false && F.ytArtMode() === false && F.embedHoverBlocked() === false,
@@ -1033,6 +1035,9 @@ const stateSrc = readSrc('common/state.js');
   st.yt.mode = 'art'; st.yt.active = false;
   ok(videoBlocked === true && F.ytArtMode() === false && F.embedHoverBlocked() === true,
     'U375', 'embedActive 等: YouTube 動画表示中・非アクティブではホバー開閉を止める');
+  st.els['#ytLayer'].hidden = true; st.am.active = true;
+  ok(F.embedHoverBlocked() === false,
+    'U375b', 'embedActive 等: Apple Music 再生中はホバー開閉（ハンバーガーなし）');
   const preset = { _artUrl: 'blob:preset' };
   const noArt = {};
   const withArt = { artData: new Uint8Array([1, 2, 3]), artFormat: 'image/png' };
@@ -1641,8 +1646,9 @@ async function testSettingsRefresh() {
 {
   const appleSrc = readSrc('pages/playback/apple/apple.js');
   ok(appleSrc.includes('authorizeMusic') && appleSrc.includes('AUTHORIZE_TIMEOUT_MS')
-    && appleSrc.includes('music.isAuthorized) resolve("poll")'),
-    'U458', 'Apple: authorize は Promise 不決着でもポーリング／タイムアウトで決着する');
+    && appleSrc.includes('music.isAuthorized && music.musicUserToken) { resolve("poll")')
+    && appleSrc.includes('resolve("poll-no-token")'),
+    'U458', 'Apple: authorize は Promise 不決着でも MusicUserToken までポーリング／猶予・タイムアウトで決着する');
   const overlaySrc = readSrc('pages/overlay/overlay.js');
   const orderSrc2 = readSrc('common/order.js');
   ok(!overlaySrc.includes('S.source !== "local"') && !orderSrc2.includes('S.source !== "local"')
@@ -1655,8 +1661,8 @@ async function testSettingsRefresh() {
   const controlCss = readSrc('pages/control/control.css');
   const appleHiddenBlock = controlCss.split('body.apple-controls-hidden').slice(1).join('body.apple-controls-hidden');
   ok(!/body\.apple-controls-hidden #(nowInfo|prevBtn|playBtn|nextBtn|seekRow)/.test(controlCss)
-    && /body\.apple-controls-hidden #shuffleBtn/.test(controlCss)
-    && /body\.apple-controls-hidden #tracklist/.test(controlCss)
+    && !/body\.apple-controls-hidden #shuffleBtn/.test(controlCss)
+    && !/body\.apple-controls-hidden #tracklist/.test(controlCss)
     && /body\.embed-controls-hidden #playBtn/.test(controlCss),
     'U460', 'Apple再生: タイトル・⏮⏸⏭・シークは残し、ローカル専用UIだけ消す（埋め込みは従来どおり全部消す）');
   const appleSrc2 = readSrc('pages/playback/apple/apple.js');
@@ -1675,7 +1681,8 @@ async function testSettingsRefresh() {
   const overlaySrc3 = readSrc('pages/overlay/overlay.js');
   const appleSrc3 = readSrc('pages/playback/apple/apple.js');
   ok(overlaySrc3.includes('function updateEmbedClose()')
-    && overlaySrc3.includes('setAppleActiveHook(updateEmbedClose)')
+    && overlaySrc3.includes('setAppleActiveHook(() => {')
+    && overlaySrc3.includes('const hamburger = active && !ytArtMode();')
     && /function onEmbedCloseClick\(\) \{\s*closeEmbed\(\);\s*stopYouTube\(\);\s*pauseApple\(\);/.test(overlaySrc3)
     && appleSrc3.includes('function setAppleActiveHook(fn)'),
     'U468', 'eject 共通化: 表示・解除を overlay に一元化し Apple 再生中も出す');
